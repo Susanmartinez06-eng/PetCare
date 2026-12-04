@@ -19,11 +19,12 @@ public class FrmPropietarios extends javax.swing.JFrame {
      * Creates new form FrmPropietarios
      */
     public FrmPropietarios() {
-        initComponents();
-        agregarScroll();
-        cargarTablaPropietarios();
-        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
-    }
+    initComponents();
+    aplicarEstilo();
+    agregarScroll();
+    cargarTablaPropietarios();
+    this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+}
 
     private void agregarScroll() {
 
@@ -506,6 +507,146 @@ public class FrmPropietarios extends javax.swing.JFrame {
     private javax.swing.JTextField txtNombre;
     private javax.swing.JTextField txtTelefono;
     // End of variables declaration//GEN-END:variables
+    private void aplicarEstilo() {
+
+    java.awt.Color fondo = new java.awt.Color(239, 248, 250);
+    java.awt.Color azul = new java.awt.Color(35, 116, 135);
+    java.awt.Color verde = new java.awt.Color(73, 165, 145);
+    java.awt.Color blanco = java.awt.Color.WHITE;
+
+    // Ventana principal
+    setTitle("PETCARE 360 - Gestión de propietarios");
+    getContentPane().setBackground(fondo);
+
+    // Título principal
+    jLabel1.setText("PETCARE 360 - REGISTRO DE PROPIETARIOS");
+    jLabel1.setFont(new java.awt.Font(
+            "Segoe UI", java.awt.Font.BOLD, 25));
+    jLabel1.setForeground(azul);
+
+    // Etiquetas
+    java.awt.Font fuenteEtiquetas =
+            new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14);
+
+    jLabel2.setFont(fuenteEtiquetas);
+    jLabel3.setFont(fuenteEtiquetas);
+    jLabel4.setFont(fuenteEtiquetas);
+    jLabel5.setFont(fuenteEtiquetas);
+    jLabel6.setFont(fuenteEtiquetas);
+
+    jLabel2.setForeground(azul);
+    jLabel3.setForeground(azul);
+    jLabel4.setForeground(azul);
+    jLabel5.setForeground(azul);
+    jLabel6.setForeground(azul);
+
+    jLabel4.setText("Correo electrónico:");
+
+    // Campos de texto
+    estilizarCampo(txtNombre);
+    estilizarCampo(txtTelefono);
+    estilizarCampo(txtCorreo);
+    estilizarCampo(txtDireccion);
+    estilizarCampo(txtIdPropietario);
+
+    // Botones
+    estilizarBoton(btnGuardar, verde);
+    estilizarBoton(btnModificar, azul);
+    estilizarBoton(btnEliminar,
+            new java.awt.Color(190, 75, 75));
+    estilizarBoton(btnBuscar,
+            new java.awt.Color(45, 145, 160));
+    estilizarBoton(btnLimpiar,
+            new java.awt.Color(110, 125, 135));
+
+    // Tabla de propietarios
+    tablaPropietarios.setRowHeight(32);
+    tablaPropietarios.setFont(new java.awt.Font(
+            "Segoe UI", java.awt.Font.PLAIN, 13));
+
+    tablaPropietarios.setForeground(
+            new java.awt.Color(55, 70, 75));
+
+    tablaPropietarios.setBackground(blanco);
+
+    tablaPropietarios.setSelectionBackground(
+            new java.awt.Color(190, 230, 225));
+
+    tablaPropietarios.setSelectionForeground(azul);
+
+    tablaPropietarios.setGridColor(
+            new java.awt.Color(220, 235, 238));
+
+    tablaPropietarios.setShowGrid(true);
+    tablaPropietarios.setFillsViewportHeight(true);
+
+    // Encabezado de la tabla
+    tablaPropietarios.getTableHeader().setFont(
+            new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+
+    tablaPropietarios.getTableHeader().setBackground(azul);
+    tablaPropietarios.getTableHeader().setForeground(blanco);
+    tablaPropietarios.getTableHeader().setReorderingAllowed(false);
+
+    // Panel de desplazamiento
+    jScrollPane2.getViewport().setBackground(blanco);
+
+    jScrollPane2.setBorder(
+            javax.swing.BorderFactory.createLineBorder(
+                    new java.awt.Color(210, 230, 235)));
+
+    // Menú superior
+    jMenuBar1.setBackground(blanco);
+    jMenu1.setForeground(azul);
+    jMenu2.setForeground(azul);
+    jMenu3.setForeground(azul);
+
+    jMenu1.setFont(fuenteEtiquetas);
+    jMenu2.setFont(fuenteEtiquetas);
+    jMenu3.setFont(fuenteEtiquetas);
+}
+
+private void estilizarCampo(javax.swing.JTextField campo) {
+
+    campo.setFont(new java.awt.Font(
+            "Segoe UI", java.awt.Font.PLAIN, 14));
+
+    campo.setBackground(java.awt.Color.WHITE);
+
+    campo.setForeground(
+            new java.awt.Color(45, 65, 70));
+
+    campo.setPreferredSize(new java.awt.Dimension(315, 34));
+
+    campo.setBorder(
+            javax.swing.BorderFactory.createCompoundBorder(
+                    javax.swing.BorderFactory.createLineBorder(
+                            new java.awt.Color(190, 215, 220)),
+                    javax.swing.BorderFactory.createEmptyBorder(
+                            6, 9, 6, 9)
+            )
+    );
+}
+
+private void estilizarBoton(
+        javax.swing.JButton boton,
+        java.awt.Color color) {
+
+    boton.setFont(new java.awt.Font(
+            "Segoe UI", java.awt.Font.BOLD, 12));
+
+    boton.setBackground(color);
+    boton.setForeground(java.awt.Color.WHITE);
+
+    boton.setFocusPainted(false);
+    boton.setBorderPainted(false);
+    boton.setOpaque(true);
+
+    boton.setPreferredSize(new java.awt.Dimension(115, 38));
+
+    boton.setCursor(new java.awt.Cursor(
+            java.awt.Cursor.HAND_CURSOR));
+}
 
     private void cargarTablaPropietarios() {
 

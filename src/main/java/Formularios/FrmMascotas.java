@@ -22,13 +22,14 @@ public class FrmMascotas extends javax.swing.JFrame {
      * Creates new form FrmMascotas
      */
     public FrmMascotas() {
-        initComponents();
-        agregarScroll();
-        configurarTabla();
-        cargarPropietarios();
-        cargarTablaMascotas();
-        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
-    }
+    initComponents();
+    aplicarEstilo();
+    agregarScroll();
+    configurarTabla();
+    cargarPropietarios();
+    cargarTablaMascotas();
+    this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+}
 
     private void agregarScroll() {
 
@@ -52,6 +53,155 @@ public class FrmMascotas extends javax.swing.JFrame {
 
         setLocationRelativeTo(null);
     }
+    
+    
+private void aplicarEstilo() {
+
+    java.awt.Color fondo = new java.awt.Color(239, 248, 250);
+    java.awt.Color azul = new java.awt.Color(35, 116, 135);
+    java.awt.Color verde = new java.awt.Color(73, 165, 145);
+    java.awt.Color blanco = java.awt.Color.WHITE;
+
+    // Fondo principal
+    getContentPane().setBackground(fondo);
+
+    // Paneles
+    pnlDatosMascota.setBackground(blanco);
+    pnlMascotasRegistradas.setBackground(blanco);
+
+    pnlDatosMascota.setBorder(
+        javax.swing.BorderFactory.createTitledBorder(
+            javax.swing.BorderFactory.createLineBorder(azul, 2),
+            " DATOS DE LA MASCOTA ",
+            javax.swing.border.TitledBorder.LEFT,
+            javax.swing.border.TitledBorder.TOP,
+            new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 15),
+            azul
+        )
+    );
+
+    pnlMascotasRegistradas.setBorder(
+        javax.swing.BorderFactory.createTitledBorder(
+            javax.swing.BorderFactory.createLineBorder(verde, 2),
+            " MASCOTAS REGISTRADAS ",
+            javax.swing.border.TitledBorder.LEFT,
+            javax.swing.border.TitledBorder.TOP,
+            new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 15),
+            verde
+        )
+    );
+
+    // Títulos
+    jLabel1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 20));
+    jLabel1.setForeground(azul);
+
+    jLabel2.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 20));
+    jLabel2.setForeground(azul);
+
+    // Etiquetas
+    javax.swing.JLabel[] etiquetas = {
+        jLabel3, jLabel4, jLabel5, jLabel6, jLabel7,
+        jLabel8, jLabel9, jLabel10, jLabel11, jLabel12
+    };
+
+    for (javax.swing.JLabel etiqueta : etiquetas) {
+        etiqueta.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        etiqueta.setForeground(new java.awt.Color(55, 75, 85));
+    }
+
+    // Campos de texto
+    javax.swing.JTextField[] campos = {
+        txtIdMascota, txtNombre, txtRaza,
+        txtFechaNacimiento, txtPeso, txtColor
+    };
+
+    for (javax.swing.JTextField campo : campos) {
+        campo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        campo.setBackground(blanco);
+        campo.setForeground(new java.awt.Color(45, 60, 65));
+        campo.setBorder(
+            javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(
+                    new java.awt.Color(190, 215, 220)
+                ),
+                javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
+            )
+        );
+    }
+
+    // Listas desplegables
+    javax.swing.JComboBox<?>[] listas = {
+        cmbPropietario, cmbEspecie, cmbSexo
+    };
+
+    for (javax.swing.JComboBox<?> lista : listas) {
+        lista.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        lista.setBackground(blanco);
+        lista.setForeground(new java.awt.Color(45, 60, 65));
+    }
+
+    // Observaciones
+    txtObservaciones.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+    txtObservaciones.setBackground(blanco);
+    txtObservaciones.setForeground(new java.awt.Color(45, 60, 65));
+    txtObservaciones.setLineWrap(true);
+    txtObservaciones.setWrapStyleWord(true);
+
+    // Botones
+    estilizarBoton(btnGuardar, verde);
+    estilizarBoton(btnModificar, azul);
+    estilizarBoton(btnEliminar, new java.awt.Color(190, 75, 75));
+    estilizarBoton(btnBuscar, azul);
+    estilizarBoton(btnLimpiar, new java.awt.Color(105, 125, 135));
+
+    // Tabla
+    tablaMascotas.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 13));
+    tablaMascotas.setRowHeight(30);
+    tablaMascotas.setSelectionBackground(new java.awt.Color(190, 230, 230));
+    tablaMascotas.setSelectionForeground(new java.awt.Color(35, 65, 75));
+    tablaMascotas.setGridColor(new java.awt.Color(220, 235, 238));
+    tablaMascotas.setShowHorizontalLines(true);
+    tablaMascotas.setShowVerticalLines(false);
+
+    tablaMascotas.getTableHeader().setFont(
+        new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13)
+    );
+    tablaMascotas.getTableHeader().setBackground(azul);
+    tablaMascotas.getTableHeader().setForeground(blanco);
+    tablaMascotas.getTableHeader().setPreferredSize(
+        new java.awt.Dimension(0, 35)
+    );
+
+    // Paneles de desplazamiento
+    jScrollPane1.setBorder(
+        javax.swing.BorderFactory.createLineBorder(
+            new java.awt.Color(190, 215, 220)
+        )
+    );
+
+    jScrollPane2.setBorder(
+        javax.swing.BorderFactory.createLineBorder(
+            new java.awt.Color(190, 215, 220)
+        )
+    );
+}
+
+private void estilizarBoton(
+        javax.swing.JButton boton,
+        java.awt.Color color) {
+
+    boton.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+    boton.setBackground(color);
+    boton.setForeground(java.awt.Color.WHITE);
+    boton.setFocusPainted(false);
+    boton.setBorder(
+        javax.swing.BorderFactory.createEmptyBorder(10, 16, 10, 16)
+    );
+    boton.setCursor(
+        new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR)
+    );
+}
+
 
     private void configurarTabla() {
 
