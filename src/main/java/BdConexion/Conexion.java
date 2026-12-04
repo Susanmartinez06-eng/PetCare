@@ -9,24 +9,15 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+
 public class Conexion {
 
-    private static final String URL =
-            "jdbc:postgresql://localhost:5432/petcare360";
 
-    private static final String USER = "postgres";
+    private static final String URL = "jdbc:mysql://localhost:3306/pruebadb";
+    private static final String USUARIO = "root";
+    private static final String CLAVE = "";
 
-    // Coloca aquí tu contraseña local de PostgreSQL.
-    private static final String PASSWORD = "1993_Yoongi";
-
-    public static Connection conectar() {
-
-        try {
-            return DriverManager.getConnection(URL, USER, PASSWORD);
-
-        } catch (SQLException e) {
-            System.out.println("Error de conexión: " + e.getMessage());
-            return null;
-        }
+    public static Connection conectar() throws SQLException {
+        return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
 }
