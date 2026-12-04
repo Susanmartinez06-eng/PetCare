@@ -21,9 +21,33 @@ public class FrmMascotas extends javax.swing.JFrame {
      */
     public FrmMascotas() {
         initComponents();
+        agregarScroll();
         configurarTabla();
         cargarPropietarios();
         cargarTablaMascotas();
+    }
+
+    private void agregarScroll() {
+
+        // Envolver todo el contenido de la ventana en un scroll
+        javax.swing.JScrollPane scroll
+                = new javax.swing.JScrollPane(getContentPane());
+
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        scroll.getHorizontalScrollBar().setUnitIncrement(16);
+
+        setContentPane(scroll);
+
+        // Que la ventana nunca sea más grande que la pantalla
+        java.awt.Dimension pantalla
+                = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
+
+        setSize(
+                Math.min(getWidth(), pantalla.width - 50),
+                Math.min(getHeight(), pantalla.height - 80)
+        );
+
+        setLocationRelativeTo(null);
     }
 
     private void configurarTabla() {

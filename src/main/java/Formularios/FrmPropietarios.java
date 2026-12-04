@@ -18,9 +18,33 @@ public class FrmPropietarios extends javax.swing.JFrame {
      */
     public FrmPropietarios() {
         initComponents();
+        agregarScroll();
         cargarTablaPropietarios();
     }
 
+    private void agregarScroll() {
+
+        // Envolver todo el contenido de la ventana en un scroll
+        javax.swing.JScrollPane scroll
+                = new javax.swing.JScrollPane(getContentPane());
+
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        scroll.getHorizontalScrollBar().setUnitIncrement(16);
+
+        setContentPane(scroll);
+
+        // Que la ventana nunca sea más grande que la pantalla
+        java.awt.Dimension pantalla
+                = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
+
+        setSize(
+                Math.min(getWidth(), pantalla.width - 50),
+                Math.min(getHeight(), pantalla.height - 80)
+        );
+
+        setLocationRelativeTo(null);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -50,6 +74,10 @@ public class FrmPropietarios extends javax.swing.JFrame {
         txtIdPropietario = new javax.swing.JTextField();
         jScrollPane2 = new javax.swing.JScrollPane();
         tablaPropietarios = new javax.swing.JTable();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenu3 = new javax.swing.JMenu();
+        jMenu2 = new javax.swing.JMenu();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -111,6 +139,18 @@ public class FrmPropietarios extends javax.swing.JFrame {
             }
         });
         jScrollPane2.setViewportView(tablaPropietarios);
+
+        jMenu1.setText("File");
+
+        jMenu3.setText("Formulario Mascotas");
+        jMenu1.add(jMenu3);
+
+        jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Edit");
+        jMenuBar1.add(jMenu2);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -188,7 +228,7 @@ public class FrmPropietarios extends javax.swing.JFrame {
                     .addComponent(txtIdPropietario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(34, 34, 34)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(42, Short.MAX_VALUE))
+                .addContainerGap(19, Short.MAX_VALUE))
         );
 
         pack();
@@ -449,6 +489,10 @@ public class FrmPropietarios extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
