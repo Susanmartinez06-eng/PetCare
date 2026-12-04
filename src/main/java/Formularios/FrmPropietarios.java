@@ -4,6 +4,8 @@
  */
 package Formularios;
 
+import javax.swing.JFrame;
+
 /**
  *
  * @author Dell Optiplex 7050
@@ -20,6 +22,7 @@ public class FrmPropietarios extends javax.swing.JFrame {
         initComponents();
         agregarScroll();
         cargarTablaPropietarios();
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
 
     private void agregarScroll() {

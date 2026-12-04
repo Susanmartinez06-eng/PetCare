@@ -4,22 +4,143 @@
  */
 package Formularios;
 
+import CRUD.RolDAO;
+import CRUD.UsuarioDAO;
+import ModeloPadre.Rol;
+import ModeloPadre.Usuario;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author amy10
  */
 public class RegistroAdministrador extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegistroAdministrador.class.getName());
+    RolDAO rolDAO = new RolDAO();
+    UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     /**
      * Creates new form RegistroAdministrador
      */
     public RegistroAdministrador() {
         initComponents();
-        setSize(1000, 700);
-setLocationRelativeTo(null);
-setResizable(false);
+        personalizarCampos();
+        personalizarBoton();
+        cargarRoles();
+     
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+    }
+
+    private void personalizarCampos() {
+
+        txtNombre.setBorder(
+                javax.swing.BorderFactory.createCompoundBorder(
+                        new javax.swing.border.LineBorder(
+                                new Color(196, 215, 200), 1, true
+                        ),
+                        new javax.swing.border.EmptyBorder(5, 10, 5, 10)
+                )
+        );
+
+        txtUsuario.setBorder(
+                javax.swing.BorderFactory.createCompoundBorder(
+                        new javax.swing.border.LineBorder(
+                                new Color(196, 215, 200), 1, true
+                        ),
+                        new javax.swing.border.EmptyBorder(5, 10, 5, 10)
+                )
+        );
+
+        txtCorreo.setBorder(
+                javax.swing.BorderFactory.createCompoundBorder(
+                        new javax.swing.border.LineBorder(
+                                new Color(196, 215, 200), 1, true
+                        ),
+                        new javax.swing.border.EmptyBorder(5, 10, 5, 10)
+                )
+        );
+
+        txtPassword.setBorder(
+                javax.swing.BorderFactory.createCompoundBorder(
+                        new javax.swing.border.LineBorder(
+                                new Color(196, 215, 200), 1, true
+                        ),
+                        new javax.swing.border.EmptyBorder(5, 10, 5, 10)
+                )
+        );
+
+        txtConfirmar.setBorder(
+                javax.swing.BorderFactory.createCompoundBorder(
+                        new javax.swing.border.LineBorder(
+                                new Color(196, 215, 200), 1, true
+                        ),
+                        new javax.swing.border.EmptyBorder(5, 10, 5, 10)
+                )
+        );
+
+    }
+
+    private void personalizarBoton() {
+
+        btnRegistrar.setBackground(
+                new Color(82, 125, 96)
+        );
+
+        btnRegistrar.setForeground(Color.WHITE);
+
+        btnRegistrar.setFont(
+                new Font("Garamond", Font.BOLD, 24)
+        );
+
+        btnRegistrar.setFocusPainted(false);
+        btnRegistrar.setBorderPainted(false);
+        btnRegistrar.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
+
+        btnRegistrar.addMouseListener(
+                new java.awt.event.MouseAdapter() {
+
+            @Override
+            public void mouseEntered(
+                    java.awt.event.MouseEvent e) {
+
+                btnRegistrar.setBackground(
+                        new Color(48, 76, 57)
+                );
+            }
+
+            @Override
+            public void mouseExited(
+                    java.awt.event.MouseEvent e) {
+
+                btnRegistrar.setBackground(
+                        new Color(82, 125, 96)
+                );
+            }
+        }
+        );
+    }
+
+    private void cargarRoles() {
+
+        cmbRol.removeAllItems();
+
+        java.util.List<Rol> roles = rolDAO.listar();
+
+        for (Rol rol : roles) {
+
+            cmbRol.addItem(
+                    rol.getIdRol()
+                    + " - "
+                    + rol.getNombre()
+            );
+        }
     }
 
     /**
@@ -32,158 +153,233 @@ setResizable(false);
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        panelRegistro = new javax.swing.JPanel();
+        btnRegistrar = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jPasswordField1 = new javax.swing.JPasswordField();
-        jLabel7 = new javax.swing.JLabel();
-        jPasswordField2 = new javax.swing.JPasswordField();
-        jLabel8 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
+        lblNombre = new javax.swing.JLabel();
+        txtNombre = new javax.swing.JTextField();
+        lblUsuario = new javax.swing.JLabel();
+        txtUsuario = new javax.swing.JTextField();
+        lblCorreo = new javax.swing.JLabel();
+        txtCorreo = new javax.swing.JTextField();
+        lblRol = new javax.swing.JLabel();
+        txtPassword = new javax.swing.JPasswordField();
+        lblConfirmar = new javax.swing.JLabel();
+        txtConfirmar = new javax.swing.JPasswordField();
+        lblPassword = new javax.swing.JLabel();
+        cmbRol = new javax.swing.JComboBox<>();
+        lblIniciarSesion = new javax.swing.JLabel();
+        lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(234, 241, 236));
+        setPreferredSize(new java.awt.Dimension(1000, 700));
+        setResizable(false);
+        setSize(new java.awt.Dimension(1000, 700));
 
         jPanel1.setBackground(new java.awt.Color(234, 241, 236));
-        jPanel1.setPreferredSize(new java.awt.Dimension(100, 700));
+        jPanel1.setPreferredSize(new java.awt.Dimension(1000, 700));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Felix Titling", 1, 30)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(48, 76, 57));
-        jLabel1.setText("PETCARE360");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 20, 210, 40));
+        panelRegistro.setBackground(new java.awt.Color(255, 255, 255));
+        panelRegistro.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(220, 231, 222), 1, true));
+        panelRegistro.setForeground(new java.awt.Color(255, 255, 255));
+        panelRegistro.setPreferredSize(new java.awt.Dimension(680, 620));
+        panelRegistro.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(220, 231, 222), 1, true));
-        jPanel2.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel2.setPreferredSize(new java.awt.Dimension(680, 620));
-        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jButton1.setBackground(new java.awt.Color(82, 125, 96));
-        jButton1.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Registrar cuenta");
-        jButton1.setBorderPainted(false);
-        jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButton1.setFocusPainted(false);
-        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 510, 600, 45));
+        btnRegistrar.setBackground(new java.awt.Color(82, 125, 96));
+        btnRegistrar.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
+        btnRegistrar.setForeground(new java.awt.Color(255, 255, 255));
+        btnRegistrar.setText("Registrar cuenta");
+        btnRegistrar.setBorderPainted(false);
+        btnRegistrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnRegistrar.setFocusPainted(false);
+        btnRegistrar.addActionListener(this::btnRegistrarActionPerformed);
+        panelRegistro.add(btnRegistrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 510, 600, 45));
 
         jLabel2.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("Crear nuevo usuario");
-        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 600, -1));
+        panelRegistro.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 600, -1));
 
-        jLabel3.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(64, 91, 71));
-        jLabel3.setText("Nombre completo:");
-        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, -1, -1));
+        lblNombre.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
+        lblNombre.setForeground(new java.awt.Color(64, 91, 71));
+        lblNombre.setIcon(new javax.swing.ImageIcon(getClass().getResource("/png/usuario.png"))); // NOI18N
+        lblNombre.setText(" Nombre completo:");
+        panelRegistro.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, -1, -1));
 
-        jTextField1.setBackground(new java.awt.Color(244, 248, 244));
-        jTextField1.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
-        jTextField1.setForeground(new java.awt.Color(48, 76, 57));
-        jTextField1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 231, 222)));
-        jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 280, -1));
+        txtNombre.setBackground(new java.awt.Color(244, 248, 244));
+        txtNombre.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
+        txtNombre.setForeground(new java.awt.Color(48, 76, 57));
+        txtNombre.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 231, 222)));
+        panelRegistro.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 285, 38));
 
-        jLabel4.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(64, 91, 71));
-        jLabel4.setText("Nombre de usuario:");
-        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 80, -1, -1));
+        lblUsuario.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
+        lblUsuario.setForeground(new java.awt.Color(64, 91, 71));
+        lblUsuario.setIcon(new javax.swing.ImageIcon(getClass().getResource("/png/agregar-usuario.png"))); // NOI18N
+        lblUsuario.setText(" Nombre de usuario:");
+        panelRegistro.add(lblUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 80, -1, -1));
 
-        jTextField2.setBackground(new java.awt.Color(244, 248, 244));
-        jTextField2.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
-        jTextField2.setForeground(new java.awt.Color(48, 76, 57));
-        jTextField2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 231, 222)));
-        jPanel2.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 120, 300, -1));
+        txtUsuario.setBackground(new java.awt.Color(244, 248, 244));
+        txtUsuario.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
+        txtUsuario.setForeground(new java.awt.Color(48, 76, 57));
+        txtUsuario.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 231, 222)));
+        panelRegistro.add(txtUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 120, 285, 38));
 
-        jLabel5.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(64, 91, 71));
-        jLabel5.setText("Correo electronico:");
-        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 180, -1, -1));
+        lblCorreo.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
+        lblCorreo.setForeground(new java.awt.Color(64, 91, 71));
+        lblCorreo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/png/sobre.png"))); // NOI18N
+        lblCorreo.setText(" Correo electronico:");
+        panelRegistro.add(lblCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 180, -1, -1));
 
-        jTextField3.setBackground(new java.awt.Color(244, 248, 244));
-        jTextField3.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
-        jTextField3.setForeground(new java.awt.Color(48, 76, 57));
-        jTextField3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 231, 222)));
-        jTextField3.addActionListener(this::jTextField3ActionPerformed);
-        jPanel2.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 620, -1));
+        txtCorreo.setBackground(new java.awt.Color(244, 248, 244));
+        txtCorreo.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
+        txtCorreo.setForeground(new java.awt.Color(48, 76, 57));
+        txtCorreo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 231, 222)));
+        txtCorreo.addActionListener(this::txtCorreoActionPerformed);
+        panelRegistro.add(txtCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 600, 38));
 
-        jLabel6.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(64, 91, 71));
-        jLabel6.setText("Tipo de Usuario:");
-        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 390, -1, -1));
+        lblRol.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
+        lblRol.setForeground(new java.awt.Color(64, 91, 71));
+        lblRol.setIcon(new javax.swing.ImageIcon(getClass().getResource("/png/usuarios.png"))); // NOI18N
+        lblRol.setText(" Tipo de Usuario:");
+        panelRegistro.add(lblRol, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 390, -1, -1));
 
-        jPasswordField1.setBackground(new java.awt.Color(244, 248, 244));
-        jPasswordField1.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
-        jPasswordField1.setForeground(new java.awt.Color(48, 76, 57));
-        jPasswordField1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 231, 222)));
-        jPanel2.add(jPasswordField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, 280, -1));
+        txtPassword.setBackground(new java.awt.Color(244, 248, 244));
+        txtPassword.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
+        txtPassword.setForeground(new java.awt.Color(48, 76, 57));
+        txtPassword.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 231, 222)));
+        panelRegistro.add(txtPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, 285, 38));
 
-        jLabel7.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(64, 91, 71));
-        jLabel7.setText("Confirmar contraseña:");
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 280, -1, -1));
+        lblConfirmar.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
+        lblConfirmar.setForeground(new java.awt.Color(64, 91, 71));
+        lblConfirmar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/png/cerrar.png"))); // NOI18N
+        lblConfirmar.setText(" Confirmar contraseña:");
+        panelRegistro.add(lblConfirmar, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 280, -1, -1));
 
-        jPasswordField2.setBackground(new java.awt.Color(244, 248, 244));
-        jPasswordField2.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
-        jPasswordField2.setForeground(new java.awt.Color(48, 76, 57));
-        jPasswordField2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 231, 222)));
-        jPanel2.add(jPasswordField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 320, 300, -1));
+        txtConfirmar.setBackground(new java.awt.Color(244, 248, 244));
+        txtConfirmar.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
+        txtConfirmar.setForeground(new java.awt.Color(48, 76, 57));
+        txtConfirmar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 231, 222)));
+        panelRegistro.add(txtConfirmar, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 320, 285, 38));
 
-        jLabel8.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(64, 91, 71));
-        jLabel8.setText("Contraseña:");
-        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 280, -1, -1));
+        lblPassword.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
+        lblPassword.setForeground(new java.awt.Color(64, 91, 71));
+        lblPassword.setIcon(new javax.swing.ImageIcon(getClass().getResource("/png/cerrar.png"))); // NOI18N
+        lblPassword.setText(" Contraseña:");
+        panelRegistro.add(lblPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 280, -1, -1));
 
-        jComboBox1.setBackground(new java.awt.Color(244, 248, 244));
-        jComboBox1.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
-        jComboBox1.setForeground(new java.awt.Color(48, 76, 57));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel2.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 430, 600, 38));
+        cmbRol.setBackground(new java.awt.Color(244, 248, 244));
+        cmbRol.setFont(new java.awt.Font("Garamond", 0, 24)); // NOI18N
+        cmbRol.setForeground(new java.awt.Color(48, 76, 57));
+        cmbRol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        panelRegistro.add(cmbRol, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 430, 600, 38));
 
-        jLabel9.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(82, 125, 96));
-        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setText("¿Ya tienes una cuenta? Inicia sesión");
-        jLabel9.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 570, 600, 25));
+        lblIniciarSesion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblIniciarSesion.setForeground(new java.awt.Color(82, 125, 96));
+        lblIniciarSesion.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblIniciarSesion.setText("¿Ya tienes una cuenta? Inicia sesión");
+        lblIniciarSesion.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        panelRegistro.add(lblIniciarSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 570, 600, 25));
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 30, 680, 620));
+        jPanel1.add(panelRegistro, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 30, 680, 620));
 
-        jLabel10.setText("LOGO");
-        jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, -1, -1));
+        lblLogo.setFont(new java.awt.Font("Garamond", 1, 24)); // NOI18N
+        lblLogo.setForeground(new java.awt.Color(82, 125, 96));
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/png/pata.png"))); // NOI18N
+        lblLogo.setText("PETCARE360");
+        jPanel1.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 230, 80));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 1369, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1432, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 704, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 772, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+    private void txtCorreoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCorreoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
+    }//GEN-LAST:event_txtCorreoActionPerformed
+
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        // TODO add your handling code here:
+
+        String nombre = txtNombre.getText().trim();
+        String usuario = txtUsuario.getText().trim();
+        String correo = txtCorreo.getText().trim();
+        String contrasena = new String(txtPassword.getPassword());
+        String confirmar = new String(txtConfirmar.getPassword());
+
+        if (nombre.isEmpty() || usuario.isEmpty() || correo.isEmpty()
+                || contrasena.isEmpty() || confirmar.isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Todos los campos son obligatorios.");
+            return;
+        }
+
+        if (!correo.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Ingrese un correo electrónico válido.");
+            return;
+        }
+
+        if (!contrasena.equals(confirmar)) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Las contraseñas no coinciden.");
+            return;
+        }
+
+        if (contrasena.length() < 8) {
+
+            JOptionPane.showMessageDialog(this,
+                    "La contraseña debe tener al menos 8 caracteres.");
+            return;
+        }
+
+        if (cmbRol.getSelectedItem() == null) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Seleccione un rol.");
+            return;
+        }
+
+        String rolSeleccionado = cmbRol.getSelectedItem().toString();
+        int idRol = Integer.parseInt(rolSeleccionado.split(" - ")[0]);
+
+        
+        Usuario nuevoUsuario = new Usuario();
+
+        nuevoUsuario.setIdRol(idRol);
+        nuevoUsuario.setNombre(nombre);
+        nuevoUsuario.setUsuario(usuario);
+        nuevoUsuario.setCorreo(correo);
+        nuevoUsuario.setPassword(contrasena);
+        nuevoUsuario.setEstado(1);
+
+        if (usuarioDAO.registrar(nuevoUsuario)) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Usuario registrado correctamente.");
+
+            txtNombre.setText("");
+            txtUsuario.setText("");
+            txtCorreo.setText("");
+            txtPassword.setText("");
+            txtConfirmar.setText("");
+            cmbRol.setSelectedIndex(-1);
+        }
+
+    }//GEN-LAST:event_btnRegistrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -211,24 +407,23 @@ setResizable(false);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
+    private javax.swing.JButton btnRegistrar;
+    private javax.swing.JComboBox<String> cmbRol;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JPasswordField jPasswordField2;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
+    private javax.swing.JLabel lblConfirmar;
+    private javax.swing.JLabel lblCorreo;
+    private javax.swing.JLabel lblIniciarSesion;
+    private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblNombre;
+    private javax.swing.JLabel lblPassword;
+    private javax.swing.JLabel lblRol;
+    private javax.swing.JLabel lblUsuario;
+    private javax.swing.JPanel panelRegistro;
+    private javax.swing.JPasswordField txtConfirmar;
+    private javax.swing.JTextField txtCorreo;
+    private javax.swing.JTextField txtNombre;
+    private javax.swing.JPasswordField txtPassword;
+    private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
 }

@@ -4,6 +4,8 @@
  */
 package Formularios;
 
+import javax.swing.JFrame;
+
 /**
  *
  * @author Dell Optiplex 7050
@@ -25,6 +27,7 @@ public class FrmMascotas extends javax.swing.JFrame {
         configurarTabla();
         cargarPropietarios();
         cargarTablaMascotas();
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
 
     private void agregarScroll() {
