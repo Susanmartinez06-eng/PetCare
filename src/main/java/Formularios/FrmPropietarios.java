@@ -2,23 +2,24 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package com.petcare360.vista;
+package Formularios;
 
 /**
  *
  * @author Dell Optiplex 7050
  */
 public class FrmPropietarios extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPropietarios.class.getName());
+    private final CRUD.PropietarioDAO propietarioDAO = new CRUD.PropietarioDAO();
 
     /**
      * Creates new form FrmPropietarios
      */
     public FrmPropietarios() {
-    initComponents();
-    cargarTablaPropietarios();
-}
+        initComponents();
+        cargarTablaPropietarios();
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -194,233 +195,221 @@ public class FrmPropietarios extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
-     
-String nombre = txtNombre.getText().trim();
-String telefono = txtTelefono.getText().trim();
-String correo = txtCorreo.getText().trim();
-String direccion = txtDireccion.getText().trim();
 
-if (nombre.isEmpty()) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "El nombre del propietario es obligatorio."
-    );
-    return;
-}
+        String nombre = txtNombre.getText().trim();
+        String telefono = txtTelefono.getText().trim();
+        String correo = txtCorreo.getText().trim();
+        String direccion = txtDireccion.getText().trim();
 
-com.petcare360.servicio.PropietarioServicio servicio =
-        new com.petcare360.servicio.PropietarioServicio();
-
-boolean registrado = servicio.registrar(
-        nombre,
-        telefono,
-        correo,
-        direccion
-);
-
-if (registrado) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "¡Propietario registrado correctamente!"
-    );
-
-    txtNombre.setText("");
-    txtTelefono.setText("");
-    txtCorreo.setText("");
-    txtDireccion.setText("");
-    
-    cargarTablaPropietarios(); 
-
-} else {
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "No se pudo registrar el propietario. Verifica los datos y la conexión."
-    );
-}
-   // TODO add your handling code here:
-    }//GEN-LAST:event_btnGuardarActionPerformed
-
-    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-     
-txtNombre.setText("");
-txtTelefono.setText("");
-txtCorreo.setText("");
-txtDireccion.setText("");
-
-txtNombre.requestFocus();
-   // TODO add your handling code here:
-    }//GEN-LAST:event_btnLimpiarActionPerformed
-
-    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
-    
-try {
-    int id = Integer.parseInt(txtIdPropietario.getText().trim());
-
-    com.petcare360.servicio.PropietarioServicio servicio =
-            new com.petcare360.servicio.PropietarioServicio();
-
-    com.petcare360.modelo.Propietario propietario =
-            servicio.buscarPorId(id);
-
-    if (propietario != null) {
-
-        txtNombre.setText(propietario.getNombre());
-        txtTelefono.setText(propietario.getTelefono());
-        txtCorreo.setText(propietario.getCorreo());
-        txtDireccion.setText(propietario.getDireccion());
-
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                "Propietario encontrado."
-        );
-
-    } else {
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                "No se encontró ningún propietario con ese ID."
-        );
-    }
-
-} catch (NumberFormatException e) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Introduce un ID numérico válido."
-    );
-}
-    // TODO add your handling code here:
-    }//GEN-LAST:event_btnBuscarActionPerformed
-
-    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-     
-try {
-    int id = Integer.parseInt(txtIdPropietario.getText().trim());
-
-    String nombre = txtNombre.getText().trim();
-    String telefono = txtTelefono.getText().trim();
-    String correo = txtCorreo.getText().trim();
-    String direccion = txtDireccion.getText().trim();
-
-    if (nombre.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                "El nombre del propietario es obligatorio."
-        );
-        return;
-    }
-
-    com.petcare360.modelo.Propietario propietario =
-            new com.petcare360.modelo.Propietario(
-                    nombre,
-                    telefono,
-                    correo,
-                    direccion
-            );
-
-    propietario.setIdPropietario(id);
-
-    com.petcare360.servicio.PropietarioServicio servicio =
-            new com.petcare360.servicio.PropietarioServicio();
-
-    boolean actualizado = servicio.actualizar(propietario);
-
-    if (actualizado) {
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                "¡Propietario modificado correctamente!"      
-        );
-        cargarTablaPropietarios();
-    } else {
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                "No se pudo modificar el propietario."
-        );
-    }
-} catch (NumberFormatException e) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Primero busca un propietario con un ID válido."
-    );
-}
-   // TODO add your handling code here:
-    }//GEN-LAST:event_btnModificarActionPerformed
-
-    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
-    
-try {
-    int id = Integer.parseInt(txtIdPropietario.getText().trim());
-
-    int confirmacion = javax.swing.JOptionPane.showConfirmDialog(
-            this,
-            "¿Estás segura de que deseas eliminar este propietario?",
-            "Confirmar eliminación",
-            javax.swing.JOptionPane.YES_NO_OPTION
-    );
-
-    if (confirmacion == javax.swing.JOptionPane.YES_OPTION) {
-
-        com.petcare360.servicio.PropietarioServicio servicio =
-                new com.petcare360.servicio.PropietarioServicio();
-
-        boolean eliminado = servicio.eliminar(id);
-
-        if (eliminado) {
+        if (nombre.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(
                     this,
-                    "¡Propietario eliminado correctamente!"
+                    "El nombre del propietario es obligatorio."
+            );
+            return;
+        }
+
+        boolean registrado = propietarioDAO.registrar(
+                nombre,
+                telefono,
+                correo,
+                direccion
+        );
+
+        if (registrado) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "¡Propietario registrado correctamente!"
             );
 
-            txtIdPropietario.setText("");
             txtNombre.setText("");
             txtTelefono.setText("");
             txtCorreo.setText("");
             txtDireccion.setText("");
 
             cargarTablaPropietarios();
-            
+
         } else {
             javax.swing.JOptionPane.showMessageDialog(
                     this,
-                    "No se pudo eliminar el propietario."
+                    "No se pudo registrar el propietario. Verifica los datos y la conexión."
             );
         }
-    }
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnGuardarActionPerformed
 
-} catch (NumberFormatException e) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Primero busca un propietario con un ID válido."
-    );
-}
-    // TODO add your handling code here:
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+
+        txtNombre.setText("");
+        txtTelefono.setText("");
+        txtCorreo.setText("");
+        txtDireccion.setText("");
+
+        txtNombre.requestFocus();
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+
+        try {
+            int id = Integer.parseInt(txtIdPropietario.getText().trim());
+
+            ModeloPadre.Propietario propietario
+                    = propietarioDAO.buscarPorId(id);
+
+            if (propietario != null) {
+
+                txtNombre.setText(propietario.getNombre());
+                txtTelefono.setText(propietario.getTelefono());
+                txtCorreo.setText(propietario.getCorreo());
+                txtDireccion.setText(propietario.getDireccion());
+
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "Propietario encontrado."
+                );
+
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "No se encontró ningún propietario con ese ID."
+                );
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Introduce un ID numérico válido."
+            );
+        }
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+
+        try {
+            int id = Integer.parseInt(txtIdPropietario.getText().trim());
+
+            String nombre = txtNombre.getText().trim();
+            String telefono = txtTelefono.getText().trim();
+            String correo = txtCorreo.getText().trim();
+            String direccion = txtDireccion.getText().trim();
+
+            if (nombre.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "El nombre del propietario es obligatorio."
+                );
+                return;
+            }
+
+            ModeloPadre.Propietario propietario
+                    = new ModeloPadre.Propietario(
+                            nombre,
+                            telefono,
+                            correo,
+                            direccion
+                    );
+
+            propietario.setIdPropietario(id);
+
+            boolean actualizado = propietarioDAO.actualizar(propietario);
+
+            if (actualizado) {
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "¡Propietario modificado correctamente!"
+                );
+                cargarTablaPropietarios();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "No se pudo modificar el propietario."
+                );
+            }
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Primero busca un propietario con un ID válido."
+            );
+        }
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnModificarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+
+        try {
+            int id = Integer.parseInt(txtIdPropietario.getText().trim());
+
+            int confirmacion = javax.swing.JOptionPane.showConfirmDialog(
+                    this,
+                    "¿Estás segura de que deseas eliminar este propietario?",
+                    "Confirmar eliminación",
+                    javax.swing.JOptionPane.YES_NO_OPTION
+            );
+
+            if (confirmacion == javax.swing.JOptionPane.YES_OPTION) {
+
+                boolean eliminado = propietarioDAO.eliminar(id);
+
+                if (eliminado) {
+                    javax.swing.JOptionPane.showMessageDialog(
+                            this,
+                            "¡Propietario eliminado correctamente!"
+                    );
+
+                    txtIdPropietario.setText("");
+                    txtNombre.setText("");
+                    txtTelefono.setText("");
+                    txtCorreo.setText("");
+                    txtDireccion.setText("");
+
+                    cargarTablaPropietarios();
+
+                } else {
+                    javax.swing.JOptionPane.showMessageDialog(
+                            this,
+                            "No se pudo eliminar el propietario."
+                    );
+                }
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Primero busca un propietario con un ID válido."
+            );
+        }
+        // TODO add your handling code here:
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void tablaPropietariosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaPropietariosMouseClicked
-    
-int fila = tablaPropietarios.getSelectedRow();
 
-if (fila >= 0) {
+        int fila = tablaPropietarios.getSelectedRow();
 
-    txtIdPropietario.setText(
-            tablaPropietarios.getValueAt(fila, 0).toString()
-    );
+        if (fila >= 0) {
 
-    txtNombre.setText(
-            tablaPropietarios.getValueAt(fila, 1).toString()
-    );
+            txtIdPropietario.setText(
+                    tablaPropietarios.getValueAt(fila, 0).toString()
+            );
 
-    txtTelefono.setText(
-            tablaPropietarios.getValueAt(fila, 2).toString()
-    );
+            txtNombre.setText(
+                    tablaPropietarios.getValueAt(fila, 1).toString()
+            );
 
-    txtCorreo.setText(
-            tablaPropietarios.getValueAt(fila, 3).toString()
-    );
+            txtTelefono.setText(
+                    tablaPropietarios.getValueAt(fila, 2).toString()
+            );
 
-    txtDireccion.setText(
-            tablaPropietarios.getValueAt(fila, 4).toString()
-    );
-}
-    // TODO add your handling code here:
+            txtCorreo.setText(
+                    tablaPropietarios.getValueAt(fila, 3).toString()
+            );
+
+            txtDireccion.setText(
+                    tablaPropietarios.getValueAt(fila, 4).toString()
+            );
+        }
+        // TODO add your handling code here:
     }//GEN-LAST:event_tablaPropietariosMouseClicked
 
     /**
@@ -471,28 +460,25 @@ if (fila >= 0) {
     private javax.swing.JTextField txtTelefono;
     // End of variables declaration//GEN-END:variables
 
-private void cargarTablaPropietarios() {
+    private void cargarTablaPropietarios() {
 
-    javax.swing.table.DefaultTableModel modelo =
-            (javax.swing.table.DefaultTableModel) tablaPropietarios.getModel();
+        javax.swing.table.DefaultTableModel modelo
+                = (javax.swing.table.DefaultTableModel) tablaPropietarios.getModel();
 
-    modelo.setRowCount(0);
+        modelo.setRowCount(0);
 
-    com.petcare360.servicio.PropietarioServicio servicio =
-            new com.petcare360.servicio.PropietarioServicio();
+        java.util.List<ModeloPadre.Propietario> lista
+                = propietarioDAO.listar();
 
-    java.util.List<com.petcare360.modelo.Propietario> lista =
-            servicio.listar();
+        for (ModeloPadre.Propietario propietario : lista) {
 
-    for (com.petcare360.modelo.Propietario propietario : lista) {
-
-        modelo.addRow(new Object[]{
-            propietario.getIdPropietario(),
-            propietario.getNombre(),
-            propietario.getTelefono(),
-            propietario.getCorreo(),
-            propietario.getDireccion()
-        });
+            modelo.addRow(new Object[]{
+                propietario.getIdPropietario(),
+                propietario.getNombre(),
+                propietario.getTelefono(),
+                propietario.getCorreo(),
+                propietario.getDireccion()
+            });
+        }
     }
-}
 }

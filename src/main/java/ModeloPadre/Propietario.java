@@ -4,7 +4,7 @@
  */
 
 
-package com.petcare360.modelo;
+package ModeloPadre;
 
 public class Propietario {
 

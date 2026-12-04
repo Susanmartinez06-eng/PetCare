@@ -2,11 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
+package CRUD;
 
-package com.petcare360.dao;
-
-import com.petcare360.config.Conexion;
-import com.petcare360.modelo.Propietario;
+import BdConexion.Conexion;
+import ModeloPadre.Propietario;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,15 +16,46 @@ import java.util.List;
 
 public class PropietarioDAO {
 
-    // REGISTRAR PROPIETARIO
+    // CONVERTIR FILA DE LA BD EN OBJETO PROPIETARIO
+    private Propietario mapear(ResultSet rs) throws SQLException {
+        Propietario p = new Propietario();
+        p.setIdPropietario(rs.getInt("id_propietario"));
+        p.setNombre(rs.getString("nombre"));
+        p.setTelefono(rs.getString("telefono"));
+        p.setCorreo(rs.getString("correo"));
+        p.setDireccion(rs.getString("direccion"));
+        p.setEstado(rs.getBoolean("estado"));
+        return p;
+    }
+
+    // REGISTRAR (recibe datos sueltos, antes estaba en el Servicio)
+    public boolean registrar(String nombre, String telefono,
+            String correo, String direccion) {
+
+        if (nombre == null || nombre.trim().isEmpty()) {
+            return false;
+        }
+
+        Propietario propietario = new Propietario(
+                nombre.trim(), telefono, correo, direccion);
+
+        return registrar(propietario);
+    }
+
+    // REGISTRAR (recibe el objeto completo)
     public boolean registrar(Propietario propietario) {
+
+        if (propietario == null
+                || propietario.getNombre() == null
+                || propietario.getNombre().trim().isEmpty()) {
+            return false;
+        }
 
         String sql = "INSERT INTO propietarios "
                 + "(nombre, telefono, correo, direccion, estado) "
                 + "VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+        try (Connection conexion = Conexion.conectar(); PreparedStatement consulta = conexion.prepareStatement(sql)) {
 
             consulta.setString(1, propietario.getNombre());
             consulta.setString(2, propietario.getTelefono());
@@ -41,31 +71,16 @@ public class PropietarioDAO {
         }
     }
 
-    // MOSTRAR TODOS LOS PROPIETARIOS
+    // LISTAR
     public List<Propietario> listar() {
 
         List<Propietario> lista = new ArrayList<>();
-
         String sql = "SELECT * FROM propietarios ORDER BY id_propietario";
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement consulta = conexion.prepareStatement(sql);
-             ResultSet resultado = consulta.executeQuery()) {
+        try (Connection conexion = Conexion.conectar(); PreparedStatement consulta = conexion.prepareStatement(sql); ResultSet resultado = consulta.executeQuery()) {
 
             while (resultado.next()) {
-
-                Propietario propietario = new Propietario();
-
-                propietario.setIdPropietario(
-                        resultado.getInt("id_propietario"));
-
-                propietario.setNombre(resultado.getString("nombre"));
-                propietario.setTelefono(resultado.getString("telefono"));
-                propietario.setCorreo(resultado.getString("correo"));
-                propietario.setDireccion(resultado.getString("direccion"));
-                propietario.setEstado(resultado.getBoolean("estado"));
-
-                lista.add(propietario);
+                lista.add(mapear(resultado));
             }
 
         } catch (SQLException e) {
@@ -75,32 +90,22 @@ public class PropietarioDAO {
         return lista;
     }
 
-    // BUSCAR PROPIETARIO POR ID
+    // BUSCAR POR ID
     public Propietario buscarPorId(int id) {
+
+        if (id <= 0) {
+            return null;
+        }
 
         String sql = "SELECT * FROM propietarios WHERE id_propietario = ?";
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+        try (Connection conexion = Conexion.conectar(); PreparedStatement consulta = conexion.prepareStatement(sql)) {
 
             consulta.setInt(1, id);
 
             try (ResultSet resultado = consulta.executeQuery()) {
-
                 if (resultado.next()) {
-
-                    Propietario propietario = new Propietario();
-
-                    propietario.setIdPropietario(
-                            resultado.getInt("id_propietario"));
-
-                    propietario.setNombre(resultado.getString("nombre"));
-                    propietario.setTelefono(resultado.getString("telefono"));
-                    propietario.setCorreo(resultado.getString("correo"));
-                    propietario.setDireccion(resultado.getString("direccion"));
-                    propietario.setEstado(resultado.getBoolean("estado"));
-
-                    return propietario;
+                    return mapear(resultado);
                 }
             }
 
@@ -111,15 +116,18 @@ public class PropietarioDAO {
         return null;
     }
 
-    // ACTUALIZAR PROPIETARIO
+    // ACTUALIZAR
     public boolean actualizar(Propietario propietario) {
+
+        if (propietario == null || propietario.getIdPropietario() <= 0) {
+            return false;
+        }
 
         String sql = "UPDATE propietarios SET nombre=?, telefono=?, "
                 + "correo=?, direccion=?, estado=? "
                 + "WHERE id_propietario=?";
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+        try (Connection conexion = Conexion.conectar(); PreparedStatement consulta = conexion.prepareStatement(sql)) {
 
             consulta.setString(1, propietario.getNombre());
             consulta.setString(2, propietario.getTelefono());
@@ -136,16 +144,18 @@ public class PropietarioDAO {
         }
     }
 
-    // ELIMINAR PROPIETARIO
+    // ELIMINAR
     public boolean eliminar(int id) {
+
+        if (id <= 0) {
+            return false;
+        }
 
         String sql = "DELETE FROM propietarios WHERE id_propietario=?";
 
-        try (Connection conexion = Conexion.conectar();
-             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+        try (Connection conexion = Conexion.conectar(); PreparedStatement consulta = conexion.prepareStatement(sql)) {
 
             consulta.setInt(1, id);
-
             return consulta.executeUpdate() > 0;
 
         } catch (SQLException e) {

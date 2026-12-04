@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package com.petcare360.modelo;
+package ModeloPadre;
 
 import java.time.LocalDate;
 

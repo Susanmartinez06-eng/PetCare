@@ -2,95 +2,100 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package com.petcare360.vista;
+package Formularios;
 
 /**
  *
  * @author Dell Optiplex 7050
  */
 public class FrmMascotas extends javax.swing.JFrame {
-private final com.petcare360.servicio.MascotaServicio servicio = new com.petcare360.servicio.MascotaServicio();
-private final com.petcare360.servicio.PropietarioServicio propietarioServicio = new com.petcare360.servicio.PropietarioServicio();
-private javax.swing.table.DefaultTableModel modeloTabla;
-    
-private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMascotas.class.getName());
+
+    private final CRUD.MascotaDAO mascotaDAO = new CRUD.MascotaDAO();
+    private final CRUD.PropietarioDAO propietarioDAO = new CRUD.PropietarioDAO();
+    private javax.swing.table.DefaultTableModel modeloTabla;
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMascotas.class.getName());
 
     /**
      * Creates new form FrmMascotas
      */
     public FrmMascotas() {
-    initComponents();
-    configurarTabla();
-    cargarPropietarios();
-    cargarTablaMascotas();
-}
+        initComponents();
+        configurarTabla();
+        cargarPropietarios();
+        cargarTablaMascotas();
+    }
+
     private void configurarTabla() {
 
-    modeloTabla = new javax.swing.table.DefaultTableModel(
-        new Object[][]{},
-        new String[]{
-            "ID", "Nombre", "Propietario",
-            "Especie", "Raza", "Sexo"
-        }
-    ) {
-        @Override
-        public boolean isCellEditable(int row, int column) {
-            return false;
-        }
-    };
+        modeloTabla = new javax.swing.table.DefaultTableModel(
+                new Object[][]{},
+                new String[]{
+                    "ID", "Nombre", "Propietario",
+                    "Especie", "Raza", "Sexo"
+                }
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
 
-    tablaMascotas.setModel(modeloTabla);
-}
+        tablaMascotas.setModel(modeloTabla);
+    }
+
     private void cargarTablaMascotas() {
 
-    modeloTabla.setRowCount(0);
+        modeloTabla.setRowCount(0);
 
-    java.util.List<com.petcare360.modelo.Mascota> mascotas =
-            servicio.listar();
+        java.util.List<ModeloPadre.Mascota> mascotas
+                = mascotaDAO.listar();
 
-    java.util.List<com.petcare360.modelo.Propietario> propietarios =
-            propietarioServicio.listar();
+        java.util.List<ModeloPadre.Propietario> propietarios
+                = propietarioDAO.listar();
 
-    for (com.petcare360.modelo.Mascota mascota : mascotas) {
+        for (ModeloPadre.Mascota mascota : mascotas) {
 
-        String nombrePropietario = "No encontrado";
+            String nombrePropietario = "No encontrado";
 
-        for (com.petcare360.modelo.Propietario propietario : propietarios) {
+            for (ModeloPadre.Propietario propietario : propietarios) {
 
-            if (propietario.getIdPropietario()
-                    == mascota.getIdPropietario()) {
+                if (propietario.getIdPropietario()
+                        == mascota.getIdPropietario()) {
 
-                nombrePropietario = propietario.getNombre();
-                break;
+                    nombrePropietario = propietario.getNombre();
+                    break;
+                }
             }
-        }
 
-        modeloTabla.addRow(new Object[]{
-            mascota.getIdMascota(),
-            mascota.getNombre(),
-            nombrePropietario,
-            mascota.getEspecie(),
-            mascota.getRaza(),
-            mascota.getSexo()
-        });
+            modeloTabla.addRow(new Object[]{
+                mascota.getIdMascota(),
+                mascota.getNombre(),
+                nombrePropietario,
+                mascota.getEspecie(),
+                mascota.getRaza(),
+                mascota.getSexo()
+            });
+        }
     }
-}
+
     private void cargarPropietarios() {
 
-    cmbPropietario.removeAllItems();
+        cmbPropietario.removeAllItems();
 
-    java.util.List<com.petcare360.modelo.Propietario> propietarios =
-            propietarioServicio.listar();
+        java.util.List<ModeloPadre.Propietario> propietarios
+                = propietarioDAO.listar();
 
-    for (com.petcare360.modelo.Propietario propietario : propietarios) {
+        for (ModeloPadre.Propietario propietario : propietarios) {
 
-        cmbPropietario.addItem(
-                propietario.getIdPropietario()
-                + " - "
-                + propietario.getNombre()
-        );
+            cmbPropietario.addItem(
+                    propietario.getIdPropietario()
+                    + " - "
+                    + propietario.getNombre()
+            );
+        }
     }
-}
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -362,348 +367,348 @@ private static final java.util.logging.Logger logger = java.util.logging.Logger.
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
-     try {
+        try {
 
-    if (cmbPropietario.getSelectedItem() == null) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Seleccione un propietario.");
-        return;
-    }
+            if (cmbPropietario.getSelectedItem() == null) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Seleccione un propietario.");
+                return;
+            }
 
-    String propietarioSeleccionado =
-            cmbPropietario.getSelectedItem().toString();
+            String propietarioSeleccionado
+                    = cmbPropietario.getSelectedItem().toString();
 
-    int idPropietario = Integer.parseInt(
-            propietarioSeleccionado.split(" - ", 2)[0]
-    );
-
-    String nombre = txtNombre.getText().trim();
-    String especie = cmbEspecie.getSelectedItem().toString();
-    String raza = txtRaza.getText().trim();
-    String sexo = cmbSexo.getSelectedItem().toString();
-    String fechaTexto = txtFechaNacimiento.getText().trim();
-    double peso = Double.parseDouble(txtPeso.getText().trim());
-    String color = txtColor.getText().trim();
-    String observaciones = txtObservaciones.getText().trim();
-
-    java.time.LocalDate fecha =
-            java.time.LocalDate.parse(
-                    fechaTexto,
-                    java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+            int idPropietario = Integer.parseInt(
+                    propietarioSeleccionado.split(" - ", 2)[0]
             );
 
-    com.petcare360.modelo.Mascota mascota =
-            new com.petcare360.modelo.Mascota(
-                    idPropietario,
-                    nombre,
-                    especie,
-                    raza,
-                    sexo,
-                    fecha,
-                    peso,
-                    color,
-                    observaciones
-            );
+            String nombre = txtNombre.getText().trim();
+            String especie = cmbEspecie.getSelectedItem().toString();
+            String raza = txtRaza.getText().trim();
+            String sexo = cmbSexo.getSelectedItem().toString();
+            String fechaTexto = txtFechaNacimiento.getText().trim();
+            double peso = Double.parseDouble(txtPeso.getText().trim());
+            String color = txtColor.getText().trim();
+            String observaciones = txtObservaciones.getText().trim();
 
-    if (servicio.registrar(mascota)) {
+            java.time.LocalDate fecha
+                    = java.time.LocalDate.parse(
+                            fechaTexto,
+                            java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+                    );
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "¡Mascota registrada correctamente!");
+            ModeloPadre.Mascota mascota
+                    = new ModeloPadre.Mascota(
+                            idPropietario,
+                            nombre,
+                            especie,
+                            raza,
+                            sexo,
+                            fecha,
+                            peso,
+                            color,
+                            observaciones
+                    );
 
-        cargarTablaMascotas();
+            if (mascotaDAO.registrar(mascota)) {
 
-    } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "¡Mascota registrada correctamente!");
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "No se pudo registrar la mascota. Revise los datos.");
-    }
+                cargarTablaMascotas();
 
-} catch (NumberFormatException e) {
+            } else {
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "El peso debe ser un número válido.");
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "No se pudo registrar la mascota. Revise los datos.");
+            }
 
-} catch (java.time.format.DateTimeParseException e) {
+        } catch (NumberFormatException e) {
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "La fecha debe tener el formato dd/MM/aaaa.");
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "El peso debe ser un número válido.");
 
-} catch (Exception e) {
+        } catch (java.time.format.DateTimeParseException e) {
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Error: " + e.getMessage());
-}   // TODO add your handling code here:
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "La fecha debe tener el formato dd/MM/aaaa.");
+
+        } catch (Exception e) {
+
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Error: " + e.getMessage());
+        }   // TODO add your handling code here:
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-     txtIdMascota.setText("");
-txtNombre.setText("");
-txtRaza.setText("");
-txtFechaNacimiento.setText("");
-txtPeso.setText("");
-txtColor.setText("");
-txtObservaciones.setText("");
+        txtIdMascota.setText("");
+        txtNombre.setText("");
+        txtRaza.setText("");
+        txtFechaNacimiento.setText("");
+        txtPeso.setText("");
+        txtColor.setText("");
+        txtObservaciones.setText("");
 
-if (cmbPropietario.getItemCount() > 0) {
-    cmbPropietario.setSelectedIndex(0);
-}
+        if (cmbPropietario.getItemCount() > 0) {
+            cmbPropietario.setSelectedIndex(0);
+        }
 
-if (cmbEspecie.getItemCount() > 0) {
-    cmbEspecie.setSelectedIndex(0);
-}
+        if (cmbEspecie.getItemCount() > 0) {
+            cmbEspecie.setSelectedIndex(0);
+        }
 
-if (cmbSexo.getItemCount() > 0) {
-    cmbSexo.setSelectedIndex(0);
-}
+        if (cmbSexo.getItemCount() > 0) {
+            cmbSexo.setSelectedIndex(0);
+        }
 
-tablaMascotas.clearSelection();   // TODO add your handling code here:
+        tablaMascotas.clearSelection();   // TODO add your handling code here:
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-    try {
+        try {
 
-    String idTexto = txtIdMascota.getText().trim();
+            String idTexto = txtIdMascota.getText().trim();
 
-    if (idTexto.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Seleccione una mascota de la tabla.");
-        return;
-    }
+            if (idTexto.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Seleccione una mascota de la tabla.");
+                return;
+            }
 
-    int idMascota = Integer.parseInt(idTexto);
+            int idMascota = Integer.parseInt(idTexto);
 
-    String propietarioSeleccionado =
-            cmbPropietario.getSelectedItem().toString();
+            String propietarioSeleccionado
+                    = cmbPropietario.getSelectedItem().toString();
 
-    int idPropietario = Integer.parseInt(
-            propietarioSeleccionado.split(" - ", 2)[0]
-    );
-
-    String nombre = txtNombre.getText().trim();
-    String especie = cmbEspecie.getSelectedItem().toString();
-    String raza = txtRaza.getText().trim();
-    String sexo = cmbSexo.getSelectedItem().toString();
-
-    java.time.LocalDate fecha =
-            java.time.LocalDate.parse(
-                    txtFechaNacimiento.getText().trim(),
-                    java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+            int idPropietario = Integer.parseInt(
+                    propietarioSeleccionado.split(" - ", 2)[0]
             );
 
-    double peso = Double.parseDouble(txtPeso.getText().trim());
-    String color = txtColor.getText().trim();
-    String observaciones = txtObservaciones.getText().trim();
+            String nombre = txtNombre.getText().trim();
+            String especie = cmbEspecie.getSelectedItem().toString();
+            String raza = txtRaza.getText().trim();
+            String sexo = cmbSexo.getSelectedItem().toString();
 
-    com.petcare360.modelo.Mascota mascota =
-            new com.petcare360.modelo.Mascota(
-                    idPropietario,
-                    nombre,
-                    especie,
-                    raza,
-                    sexo,
-                    fecha,
-                    peso,
-                    color,
-                    observaciones
-            );
+            java.time.LocalDate fecha
+                    = java.time.LocalDate.parse(
+                            txtFechaNacimiento.getText().trim(),
+                            java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+                    );
 
-    mascota.setIdMascota(idMascota);
+            double peso = Double.parseDouble(txtPeso.getText().trim());
+            String color = txtColor.getText().trim();
+            String observaciones = txtObservaciones.getText().trim();
 
-    if (servicio.actualizar(mascota)) {
+            ModeloPadre.Mascota mascota
+                    = new ModeloPadre.Mascota(
+                            idPropietario,
+                            nombre,
+                            especie,
+                            raza,
+                            sexo,
+                            fecha,
+                            peso,
+                            color,
+                            observaciones
+                    );
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "¡Mascota modificada correctamente!");
+            mascota.setIdMascota(idMascota);
 
-        cargarTablaMascotas();
+            if (mascotaDAO.actualizar(mascota)) {
 
-    } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "¡Mascota modificada correctamente!");
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "No se pudo modificar la mascota.");
-    }
+                cargarTablaMascotas();
 
-} catch (NumberFormatException e) {
+            } else {
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Verifique que el peso sea un número válido.");
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "No se pudo modificar la mascota.");
+            }
 
-} catch (java.time.format.DateTimeParseException e) {
+        } catch (NumberFormatException e) {
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "La fecha debe tener el formato dd/MM/aaaa.");
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Verifique que el peso sea un número válido.");
 
-} catch (Exception e) {
+        } catch (java.time.format.DateTimeParseException e) {
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Error: " + e.getMessage());
-}    // TODO add your handling code here:
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "La fecha debe tener el formato dd/MM/aaaa.");
+
+        } catch (Exception e) {
+
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Error: " + e.getMessage());
+        }    // TODO add your handling code here:
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void tablaMascotasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaMascotasMouseClicked
-      int fila = tablaMascotas.getSelectedRow();
+        int fila = tablaMascotas.getSelectedRow();
 
-if (fila >= 0) {
+        if (fila >= 0) {
 
-    int id = Integer.parseInt(
-            tablaMascotas.getValueAt(fila, 0).toString()
-    );
-
-    com.petcare360.modelo.Mascota mascota =
-            servicio.buscarPorId(id);
-
-    if (mascota != null) {
-
-        txtIdMascota.setText(String.valueOf(mascota.getIdMascota()));
-
-        txtNombre.setText(mascota.getNombre());
-
-        cmbEspecie.setSelectedItem(mascota.getEspecie());
-
-        txtRaza.setText(mascota.getRaza());
-
-        cmbSexo.setSelectedItem(mascota.getSexo());
-
-        if (mascota.getFechaNacimiento() != null) {
-            txtFechaNacimiento.setText(
-                    mascota.getFechaNacimiento().format(
-                            java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
-                    )
+            int id = Integer.parseInt(
+                    tablaMascotas.getValueAt(fila, 0).toString()
             );
-        } else {
-            txtFechaNacimiento.setText("");
-        }
 
-        txtPeso.setText(String.valueOf(mascota.getPeso()));
+            ModeloPadre.Mascota mascota
+                    = mascotaDAO.buscarPorId(id);
 
-        txtColor.setText(mascota.getColor());
+            if (mascota != null) {
 
-        txtObservaciones.setText(mascota.getObservaciones());
+                txtIdMascota.setText(String.valueOf(mascota.getIdMascota()));
 
-        for (int i = 0; i < cmbPropietario.getItemCount(); i++) {
+                txtNombre.setText(mascota.getNombre());
 
-            String elemento = cmbPropietario.getItemAt(i);
+                cmbEspecie.setSelectedItem(mascota.getEspecie());
 
-            if (elemento.startsWith(mascota.getIdPropietario() + " - ")) {
-                cmbPropietario.setSelectedIndex(i);
-                break;
+                txtRaza.setText(mascota.getRaza());
+
+                cmbSexo.setSelectedItem(mascota.getSexo());
+
+                if (mascota.getFechaNacimiento() != null) {
+                    txtFechaNacimiento.setText(
+                            mascota.getFechaNacimiento().format(
+                                    java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+                            )
+                    );
+                } else {
+                    txtFechaNacimiento.setText("");
+                }
+
+                txtPeso.setText(String.valueOf(mascota.getPeso()));
+
+                txtColor.setText(mascota.getColor());
+
+                txtObservaciones.setText(mascota.getObservaciones());
+
+                for (int i = 0; i < cmbPropietario.getItemCount(); i++) {
+
+                    String elemento = cmbPropietario.getItemAt(i);
+
+                    if (elemento.startsWith(mascota.getIdPropietario() + " - ")) {
+                        cmbPropietario.setSelectedIndex(i);
+                        break;
+                    }
+                }
             }
-        }
-    }
-}  // TODO add your handling code here:
+        }  // TODO add your handling code here:
     }//GEN-LAST:event_tablaMascotasMouseClicked
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
-     try {
+        try {
 
-    String idTexto = txtIdMascota.getText().trim();
+            String idTexto = txtIdMascota.getText().trim();
 
-    if (idTexto.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Seleccione una mascota de la tabla.");
-        return;
-    }
+            if (idTexto.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Seleccione una mascota de la tabla.");
+                return;
+            }
 
-    int id = Integer.parseInt(idTexto);
+            int id = Integer.parseInt(idTexto);
 
-    int respuesta = javax.swing.JOptionPane.showConfirmDialog(
-            this,
-            "¿Está seguro de eliminar esta mascota?",
-            "Confirmar eliminación",
-            javax.swing.JOptionPane.YES_NO_OPTION
-    );
+            int respuesta = javax.swing.JOptionPane.showConfirmDialog(
+                    this,
+                    "¿Está seguro de eliminar esta mascota?",
+                    "Confirmar eliminación",
+                    javax.swing.JOptionPane.YES_NO_OPTION
+            );
 
-    if (respuesta == javax.swing.JOptionPane.YES_OPTION) {
+            if (respuesta == javax.swing.JOptionPane.YES_OPTION) {
 
-        if (servicio.eliminar(id)) {
+                if (mascotaDAO.eliminar(id)) {
+
+                    javax.swing.JOptionPane.showMessageDialog(this,
+                            "¡Mascota eliminada correctamente!");
+
+                    cargarTablaMascotas();
+
+                    btnLimpiarActionPerformed(null);
+
+                } else {
+
+                    javax.swing.JOptionPane.showMessageDialog(this,
+                            "No se pudo eliminar la mascota.");
+                }
+            }
+
+        } catch (Exception e) {
 
             javax.swing.JOptionPane.showMessageDialog(this,
-                    "¡Mascota eliminada correctamente!");
-
-            cargarTablaMascotas();
-
-            btnLimpiarActionPerformed(null);
-
-        } else {
-
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "No se pudo eliminar la mascota.");
-        }
-    }
-
-} catch (Exception e) {
-
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Error: " + e.getMessage());
-}   // TODO add your handling code here:
+                    "Error: " + e.getMessage());
+        }   // TODO add your handling code here:
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
-      try {
+        try {
 
-    String idTexto = javax.swing.JOptionPane.showInputDialog(
-            this,
-            "Ingrese el ID de la mascota que desea buscar:"
-    );
-
-    if (idTexto == null || idTexto.trim().isEmpty()) {
-        return;
-    }
-
-    int id = Integer.parseInt(idTexto.trim());
-
-    com.petcare360.modelo.Mascota mascota =
-            servicio.buscarPorId(id);
-
-    if (mascota != null) {
-
-        txtIdMascota.setText(String.valueOf(mascota.getIdMascota()));
-        txtNombre.setText(mascota.getNombre());
-        cmbEspecie.setSelectedItem(mascota.getEspecie());
-        txtRaza.setText(mascota.getRaza());
-        cmbSexo.setSelectedItem(mascota.getSexo());
-
-        if (mascota.getFechaNacimiento() != null) {
-            txtFechaNacimiento.setText(
-                    mascota.getFechaNacimiento().format(
-                            java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
-                    )
+            String idTexto = javax.swing.JOptionPane.showInputDialog(
+                    this,
+                    "Ingrese el ID de la mascota que desea buscar:"
             );
-        } else {
-            txtFechaNacimiento.setText("");
-        }
 
-        txtPeso.setText(String.valueOf(mascota.getPeso()));
-        txtColor.setText(mascota.getColor());
-        txtObservaciones.setText(mascota.getObservaciones());
-
-        for (int i = 0; i < cmbPropietario.getItemCount(); i++) {
-            String elemento = cmbPropietario.getItemAt(i);
-
-            if (elemento.startsWith(mascota.getIdPropietario() + " - ")) {
-                cmbPropietario.setSelectedIndex(i);
-                break;
+            if (idTexto == null || idTexto.trim().isEmpty()) {
+                return;
             }
-        }
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Mascota encontrada correctamente.");
+            int id = Integer.parseInt(idTexto.trim());
 
-    } else {
+            ModeloPadre.Mascota mascota
+                    = mascotaDAO.buscarPorId(id);
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "No se encontró una mascota con ese ID.");
-    }
+            if (mascota != null) {
 
-} catch (NumberFormatException e) {
+                txtIdMascota.setText(String.valueOf(mascota.getIdMascota()));
+                txtNombre.setText(mascota.getNombre());
+                cmbEspecie.setSelectedItem(mascota.getEspecie());
+                txtRaza.setText(mascota.getRaza());
+                cmbSexo.setSelectedItem(mascota.getSexo());
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Debe ingresar un ID numérico.");
+                if (mascota.getFechaNacimiento() != null) {
+                    txtFechaNacimiento.setText(
+                            mascota.getFechaNacimiento().format(
+                                    java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+                            )
+                    );
+                } else {
+                    txtFechaNacimiento.setText("");
+                }
 
-} catch (Exception e) {
+                txtPeso.setText(String.valueOf(mascota.getPeso()));
+                txtColor.setText(mascota.getColor());
+                txtObservaciones.setText(mascota.getObservaciones());
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Error: " + e.getMessage());
-}  // TODO add your handling code here:
+                for (int i = 0; i < cmbPropietario.getItemCount(); i++) {
+                    String elemento = cmbPropietario.getItemAt(i);
+
+                    if (elemento.startsWith(mascota.getIdPropietario() + " - ")) {
+                        cmbPropietario.setSelectedIndex(i);
+                        break;
+                    }
+                }
+
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Mascota encontrada correctamente.");
+
+            } else {
+
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "No se encontró una mascota con ese ID.");
+            }
+
+        } catch (NumberFormatException e) {
+
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Debe ingresar un ID numérico.");
+
+        } catch (Exception e) {
+
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Error: " + e.getMessage());
+        }  // TODO add your handling code here:
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     /**
