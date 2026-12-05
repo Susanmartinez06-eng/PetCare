@@ -4,22 +4,83 @@
  */
 package Formularios;
 
+import CRUD.MascotaDAO;
+import CRUD.VeterinarioDAO;
+import CRUD.NutricionDAO;
+import ModeloPadre.Nutricion;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import java.sql.Date;
 
 /**
  *
  * @author amy10
  */
 public class FrmNutricion extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmNutricion.class.getName());
+    private MascotaDAO mascotaDAO = new MascotaDAO();
+    private VeterinarioDAO veterinarioDAO = new VeterinarioDAO();
+    private NutricionDAO nutricionDAO = new NutricionDAO();
 
     /**
      * Creates new form FrmNutricion
      */
     public FrmNutricion() {
         initComponents();
+        cargarMascotas();
+        cargarVeterinarios();
+        cargarTabla();
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+    }
+
+    private void cargarMascotas() {
+
+        cmbMascota.removeAllItems();
+
+        java.util.List<ModeloPadre.Mascota> mascotas
+                = mascotaDAO.listar();
+
+        for (ModeloPadre.Mascota mascota : mascotas) {
+
+            cmbMascota.addItem(
+                    mascota.getIdMascota()
+                    + " - "
+                    + mascota.getNombre()
+            );
+        }
+    }
+
+    private void cargarVeterinarios() {
+
+        cmbVeterinario.removeAllItems();
+
+        java.util.List<ModeloPadre.Veterinario> veterinarios
+                = veterinarioDAO.listar();
+
+        for (ModeloPadre.Veterinario veterinario : veterinarios) {
+
+            cmbVeterinario.addItem(
+                    veterinario.getIdVeterinario()
+                    + " - "
+                    + veterinario.getNombre()
+            );
+        }
+    }
+
+    private int obtenerIdSeleccionado(javax.swing.JComboBox<String> combo) {
+
+        String seleccionado = (String) combo.getSelectedItem();
+
+        if (seleccionado == null || seleccionado.isEmpty()) {
+            return 0;
+        }
+
+        return Integer.parseInt(seleccionado.split(" - ")[0]);
+    }
+
+    private void cargarTabla() {
+        tableNutricion.setModel(nutricionDAO.listar());
     }
 
     /**
@@ -37,12 +98,37 @@ public class FrmNutricion extends javax.swing.JFrame {
         lblSubtitulo = new javax.swing.JLabel();
         btnVolver = new javax.swing.JButton();
         panelFormulario = new javax.swing.JPanel();
+        lblDatos = new javax.swing.JLabel();
+        lblIdNutricion = new javax.swing.JLabel();
+        lblMascota = new javax.swing.JLabel();
+        lblFechaInicio = new javax.swing.JLabel();
+        lblFechaFin = new javax.swing.JLabel();
+        lblTipoAlimentacion = new javax.swing.JLabel();
+        lblCantidadDiaria = new javax.swing.JLabel();
+        lblObjetivo = new javax.swing.JLabel();
+        txtIdNutricion = new javax.swing.JTextField();
+        txtFechaInicio = new javax.swing.JTextField();
+        txtFechaFin = new javax.swing.JTextField();
+        txtCantidadDiaria = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtObjetivo = new javax.swing.JTextArea();
+        cmbMascota = new javax.swing.JComboBox<>();
+        cmbTipoAlimentacion = new javax.swing.JComboBox<>();
+        cmbVeterinario = new javax.swing.JComboBox<>();
+        lblVeterinario = new javax.swing.JLabel();
+        btnGuardar1 = new javax.swing.JButton();
+        btnActualizar1 = new javax.swing.JButton();
+        btnEliminar1 = new javax.swing.JButton();
+        btnLimpiar1 = new javax.swing.JButton();
         panelTabla = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tableNutricion = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(241, 246, 242));
         setResizable(false);
-        setSize(new java.awt.Dimension(1432, 772));
+        setSize(new java.awt.Dimension(1378, 772));
 
         panelPrincipal.setBackground(new java.awt.Color(241, 246, 242));
         panelPrincipal.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -50,23 +136,176 @@ public class FrmNutricion extends javax.swing.JFrame {
         panelEncabezado.setBackground(new java.awt.Color(27, 94, 59));
         panelEncabezado.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        lblTitulo.setFont(new java.awt.Font("Garamond", 1, 36)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setText("Gestión de nutrición");
-        panelEncabezado.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(34, 32, -1, -1));
+        panelEncabezado.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, -1, -1));
 
+        lblSubtitulo.setFont(new java.awt.Font("Garamond", 0, 14)); // NOI18N
+        lblSubtitulo.setForeground(new java.awt.Color(220, 239, 226));
         lblSubtitulo.setText("Administración de planes alimenticios");
-        panelEncabezado.add(lblSubtitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(331, 32, -1, -1));
+        panelEncabezado.add(lblSubtitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, -1, -1));
 
+        btnVolver.setBackground(new java.awt.Color(27, 94, 59));
+        btnVolver.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
         btnVolver.setText("Volver al menú");
-        panelEncabezado.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(1245, 29, -1, -1));
+        btnVolver.setBorderPainted(false);
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
+        panelEncabezado.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(1170, 30, -1, -1));
 
         panelPrincipal.add(panelEncabezado, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1378, 85));
 
         panelFormulario.setBackground(new java.awt.Color(255, 255, 255));
         panelFormulario.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblDatos.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblDatos.setText("Datos del plan alimenticio");
+        panelFormulario.add(lblDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 15, 370, 30));
+
+        lblIdNutricion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblIdNutricion.setText("ID del plan ");
+        panelFormulario.add(lblIdNutricion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 55, 170, 20));
+
+        lblMascota.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblMascota.setText("Mascota");
+        panelFormulario.add(lblMascota, new org.netbeans.lib.awtextra.AbsoluteConstraints(205, 55, 190, 20));
+
+        lblFechaInicio.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblFechaInicio.setText("Fecha de inicio");
+        panelFormulario.add(lblFechaInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 315, 170, 20));
+
+        lblFechaFin.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblFechaFin.setText("Fecha de finalización");
+        panelFormulario.add(lblFechaFin, new org.netbeans.lib.awtextra.AbsoluteConstraints(205, 315, 190, 20));
+
+        lblTipoAlimentacion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblTipoAlimentacion.setText("Tipo de alimentación");
+        panelFormulario.add(lblTipoAlimentacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 185, 170, 20));
+
+        lblCantidadDiaria.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblCantidadDiaria.setText("Cantidad diaria");
+        panelFormulario.add(lblCantidadDiaria, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 380, 20));
+
+        lblObjetivo.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblObjetivo.setText("Objetivo");
+        panelFormulario.add(lblObjetivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 380, 380, 20));
+
+        txtIdNutricion.setEditable(false);
+        txtIdNutricion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        panelFormulario.add(txtIdNutricion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 78, 170, 32));
+
+        txtFechaInicio.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        txtFechaInicio.setText("AAAA-MM-DD");
+        panelFormulario.add(txtFechaInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 338, 170, 32));
+
+        txtFechaFin.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        txtFechaFin.setText("AAAA-MM-DD");
+        panelFormulario.add(txtFechaFin, new org.netbeans.lib.awtextra.AbsoluteConstraints(205, 338, 195, 32));
+
+        txtCantidadDiaria.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        panelFormulario.add(txtCantidadDiaria, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 273, 380, 32));
+
+        txtObjetivo.setColumns(20);
+        txtObjetivo.setRows(5);
+        jScrollPane1.setViewportView(txtObjetivo);
+
+        panelFormulario.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 400, 380, 80));
+
+        cmbMascota.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        cmbMascota.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        panelFormulario.add(cmbMascota, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 80, 195, 32));
+
+        cmbTipoAlimentacion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        cmbTipoAlimentacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Herbívoros", "Carnívoros", "Omnívoros" }));
+        panelFormulario.add(cmbTipoAlimentacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 208, 380, 32));
+
+        cmbVeterinario.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        cmbVeterinario.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        panelFormulario.add(cmbVeterinario, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 143, 380, 32));
+
+        lblVeterinario.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblVeterinario.setText("Veterinario");
+        panelFormulario.add(lblVeterinario, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 170, 20));
+
+        btnGuardar1.setBackground(new java.awt.Color(46, 139, 87));
+        btnGuardar1.setFont(new java.awt.Font("Garamond", 1, 18)); // NOI18N
+        btnGuardar1.setForeground(new java.awt.Color(255, 255, 255));
+        btnGuardar1.setText("Guardar");
+        btnGuardar1.setBorderPainted(false);
+        btnGuardar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnGuardar1.setFocusable(false);
+        btnGuardar1.addActionListener(this::btnGuardar1ActionPerformed);
+        panelFormulario.add(btnGuardar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 495, 180, 38));
+
+        btnActualizar1.setBackground(new java.awt.Color(27, 94, 59));
+        btnActualizar1.setFont(new java.awt.Font("Garamond", 1, 18)); // NOI18N
+        btnActualizar1.setForeground(new java.awt.Color(255, 255, 255));
+        btnActualizar1.setText("Actualizar");
+        btnActualizar1.setBorderPainted(false);
+        btnActualizar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnActualizar1.setFocusable(false);
+        btnActualizar1.addActionListener(this::btnActualizar1ActionPerformed);
+        panelFormulario.add(btnActualizar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 495, 190, 38));
+
+        btnEliminar1.setBackground(new java.awt.Color(192, 57, 43));
+        btnEliminar1.setFont(new java.awt.Font("Garamond", 1, 18)); // NOI18N
+        btnEliminar1.setForeground(new java.awt.Color(255, 255, 255));
+        btnEliminar1.setText("Eliminar");
+        btnEliminar1.setBorderPainted(false);
+        btnEliminar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnEliminar1.setFocusable(false);
+        btnEliminar1.addActionListener(this::btnEliminar1ActionPerformed);
+        panelFormulario.add(btnEliminar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 545, 180, 38));
+
+        btnLimpiar1.setBackground(new java.awt.Color(232, 239, 234));
+        btnLimpiar1.setFont(new java.awt.Font("Garamond", 1, 18)); // NOI18N
+        btnLimpiar1.setForeground(new java.awt.Color(51, 51, 51));
+        btnLimpiar1.setText("Limpiar");
+        btnLimpiar1.setBorderPainted(false);
+        btnLimpiar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnLimpiar1.setFocusable(false);
+        btnLimpiar1.addActionListener(this::btnLimpiar1ActionPerformed);
+        panelFormulario.add(btnLimpiar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 545, 190, 38));
+
         panelPrincipal.add(panelFormulario, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 110, 420, 610));
 
         panelTabla.setBackground(new java.awt.Color(255, 255, 255));
         panelTabla.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setFont(new java.awt.Font("Garamond", 1, 18)); // NOI18N
+        jLabel1.setText("Planes alimenticios registrados");
+        panelTabla.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
+
+        jScrollPane2.setToolTipText("Tabla de registros");
+
+        tableNutricion.setFont(new java.awt.Font("Garamond", 0, 14)); // NOI18N
+        tableNutricion.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Mascota", "Veterinario", "Tipo de alimentación", "Cantidad diaria", "Fecha de inicio", "Fecha de finalización", "Objetivo"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tableNutricion.setName("Tabla de registros"); // NOI18N
+        tableNutricion.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tableNutricionMouseClicked(evt);
+            }
+        });
+        jScrollPane2.setViewportView(tableNutricion);
+
+        panelTabla.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 830, 540));
+
         panelPrincipal.add(panelTabla, new org.netbeans.lib.awtextra.AbsoluteConstraints(475, 110, 875, 610));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -86,6 +325,251 @@ public class FrmNutricion extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        // TODO add your handling code here:
+        MenuPrincipal menu = new MenuPrincipal();
+        menu.setLocationRelativeTo(null);
+        menu.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
+    private void btnLimpiar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiar1ActionPerformed
+        // TODO add your handling code here:
+        txtIdNutricion.setText("");
+        cmbMascota.setSelectedIndex(-1);
+        cmbVeterinario.setSelectedIndex(-1);
+        cmbTipoAlimentacion.setSelectedIndex(-1);
+        txtCantidadDiaria.setText("");
+        txtObjetivo.setText("");
+        txtFechaInicio.setText("");
+        txtFechaFin.setText("");
+
+        tableNutricion.clearSelection();
+    }//GEN-LAST:event_btnLimpiar1ActionPerformed
+
+    private void btnGuardar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardar1ActionPerformed
+        // TODO add your handling code here:
+        try {
+
+            int idMascota = obtenerIdSeleccionado(cmbMascota);
+            int idVeterinario = obtenerIdSeleccionado(cmbVeterinario);
+
+            if (idMascota <= 0 || idVeterinario <= 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Seleccione una mascota y un veterinario.");
+                return;
+            }
+
+            if (cmbTipoAlimentacion.getSelectedItem() == null
+                    || txtCantidadDiaria.getText().trim().isEmpty()) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Complete los campos obligatorios.");
+                return;
+            }
+
+            Nutricion nutricion = new Nutricion();
+
+            nutricion.setIdMascota(idMascota);
+            nutricion.setIdVeterinario(idVeterinario);
+            nutricion.setTipoAlimentacion(
+                    cmbTipoAlimentacion.getSelectedItem().toString());
+            nutricion.setCantidadDiaria(txtCantidadDiaria.getText().trim());
+            nutricion.setObjetivo(txtObjetivo.getText().trim());
+
+            nutricion.setFechaInicio(
+                    txtFechaInicio.getText().trim().isEmpty()
+                    ? null : Date.valueOf(txtFechaInicio.getText().trim()));
+
+            nutricion.setFechaFin(
+                    txtFechaFin.getText().trim().isEmpty()
+                    ? null : Date.valueOf(txtFechaFin.getText().trim()));
+
+            if (nutricionDAO.registrar(nutricion)) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Nutrición registrada correctamente.");
+
+                tableNutricion.setModel(nutricionDAO.listar());
+
+                txtIdNutricion.setText("");
+                cmbMascota.setSelectedIndex(-1);
+                cmbVeterinario.setSelectedIndex(-1);
+                cmbTipoAlimentacion.setSelectedIndex(-1);
+                txtCantidadDiaria.setText("");
+                txtObjetivo.setText("");
+                txtFechaInicio.setText("");
+                txtFechaFin.setText("");
+
+            } else {
+
+                JOptionPane.showMessageDialog(this,
+                        "No se pudo registrar la nutrición.");
+            }
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Verifique las fechas. Use el formato AAAA-MM-DD.");
+
+        }
+    }//GEN-LAST:event_btnGuardar1ActionPerformed
+
+    private void btnActualizar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizar1ActionPerformed
+        // TODO add your handling code here:
+
+        try {
+
+            if (txtIdNutricion.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this,
+                        "Seleccione un registro.");
+                return;
+            }
+
+            int idMascota = obtenerIdSeleccionado(cmbMascota);
+            int idVeterinario = obtenerIdSeleccionado(cmbVeterinario);
+
+            if (idMascota <= 0 || idVeterinario <= 0
+                    || cmbTipoAlimentacion.getSelectedItem() == null
+                    || txtCantidadDiaria.getText().trim().isEmpty()) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Complete los campos obligatorios.");
+                return;
+            }
+
+            Nutricion nutricion = new Nutricion();
+
+            nutricion.setIdNutricion(
+                    Integer.parseInt(txtIdNutricion.getText().trim()));
+            nutricion.setIdMascota(idMascota);
+            nutricion.setIdVeterinario(idVeterinario);
+            nutricion.setTipoAlimentacion(
+                    cmbTipoAlimentacion.getSelectedItem().toString());
+            nutricion.setCantidadDiaria(txtCantidadDiaria.getText().trim());
+            nutricion.setObjetivo(txtObjetivo.getText().trim());
+
+            nutricion.setFechaInicio(
+                    txtFechaInicio.getText().trim().isEmpty()
+                    ? null : Date.valueOf(txtFechaInicio.getText().trim()));
+
+            nutricion.setFechaFin(
+                    txtFechaFin.getText().trim().isEmpty()
+                    ? null : Date.valueOf(txtFechaFin.getText().trim()));
+
+            if (nutricionDAO.actualizar(nutricion)) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Registro actualizado correctamente.");
+
+                tableNutricion.setModel(nutricionDAO.listar());
+
+            } else {
+
+                JOptionPane.showMessageDialog(this,
+                        "No se pudo actualizar el registro.");
+            }
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(this,
+                    "El ID no es válido.");
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Verifique las fechas. Use el formato AAAA-MM-DD.");
+        }
+    }//GEN-LAST:event_btnActualizar1ActionPerformed
+
+    private void btnEliminar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminar1ActionPerformed
+        // TODO add your handling code here:
+        if (txtIdNutricion.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Seleccione un registro para eliminar.");
+            return;
+        }
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Está seguro de eliminar este registro?",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (respuesta == JOptionPane.YES_OPTION) {
+
+            int id = Integer.parseInt(txtIdNutricion.getText().trim());
+
+            if (nutricionDAO.eliminar(id)) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Registro eliminado correctamente.");
+
+                tableNutricion.setModel(nutricionDAO.listar());
+
+                txtIdNutricion.setText("");
+                cmbMascota.setSelectedIndex(-1);
+                cmbVeterinario.setSelectedIndex(-1);
+                cmbTipoAlimentacion.setSelectedIndex(-1);
+                txtCantidadDiaria.setText("");
+                txtObjetivo.setText("");
+                txtFechaInicio.setText("");
+                txtFechaFin.setText("");
+
+            } else {
+
+                JOptionPane.showMessageDialog(this,
+                        "No se pudo eliminar el registro.");
+            }
+        }
+    }//GEN-LAST:event_btnEliminar1ActionPerformed
+
+    private void tableNutricionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableNutricionMouseClicked
+        // TODO add your handling code here:
+        int fila = tableNutricion.getSelectedRow();
+
+        if (fila >= 0) {
+
+            txtIdNutricion.setText(
+                    tableNutricion.getValueAt(fila, 0).toString());
+
+            String mascota = tableNutricion.getValueAt(fila, 1).toString();
+
+            for (int i = 0; i < cmbMascota.getItemCount(); i++) {
+                if (cmbMascota.getItemAt(i).endsWith(" - " + mascota)) {
+                    cmbMascota.setSelectedIndex(i);
+                    break;
+                }
+            }
+
+            String veterinario = tableNutricion.getValueAt(fila, 2).toString();
+
+            for (int i = 0; i < cmbVeterinario.getItemCount(); i++) {
+                if (cmbVeterinario.getItemAt(i).endsWith(" - " + veterinario)) {
+                    cmbVeterinario.setSelectedIndex(i);
+                    break;
+                }
+            }
+
+            cmbTipoAlimentacion.setSelectedItem(
+                    tableNutricion.getValueAt(fila, 3).toString());
+
+            txtCantidadDiaria.setText(
+                    tableNutricion.getValueAt(fila, 4).toString());
+
+            Object inicio = tableNutricion.getValueAt(fila, 5);
+            txtFechaInicio.setText(inicio == null ? "" : inicio.toString());
+
+            Object fin = tableNutricion.getValueAt(fila, 6);
+            txtFechaFin.setText(fin == null ? "" : fin.toString());
+
+            Object objetivo = tableNutricion.getValueAt(fila, 7);
+            txtObjetivo.setText(objetivo == null ? "" : objetivo.toString());
+        }
+    }//GEN-LAST:event_tableNutricionMouseClicked
 
     /**
      * @param args the command line arguments
@@ -113,12 +597,37 @@ public class FrmNutricion extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnActualizar1;
+    private javax.swing.JButton btnEliminar1;
+    private javax.swing.JButton btnGuardar1;
+    private javax.swing.JButton btnLimpiar1;
     private javax.swing.JButton btnVolver;
+    private javax.swing.JComboBox<String> cmbMascota;
+    private javax.swing.JComboBox<String> cmbTipoAlimentacion;
+    private javax.swing.JComboBox<String> cmbVeterinario;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblCantidadDiaria;
+    private javax.swing.JLabel lblDatos;
+    private javax.swing.JLabel lblFechaFin;
+    private javax.swing.JLabel lblFechaInicio;
+    private javax.swing.JLabel lblIdNutricion;
+    private javax.swing.JLabel lblMascota;
+    private javax.swing.JLabel lblObjetivo;
     private javax.swing.JLabel lblSubtitulo;
+    private javax.swing.JLabel lblTipoAlimentacion;
     private javax.swing.JLabel lblTitulo;
+    private javax.swing.JLabel lblVeterinario;
     private javax.swing.JPanel panelEncabezado;
     private javax.swing.JPanel panelFormulario;
     private javax.swing.JPanel panelPrincipal;
     private javax.swing.JPanel panelTabla;
+    private javax.swing.JTable tableNutricion;
+    private javax.swing.JTextField txtCantidadDiaria;
+    private javax.swing.JTextField txtFechaFin;
+    private javax.swing.JTextField txtFechaInicio;
+    private javax.swing.JTextField txtIdNutricion;
+    private javax.swing.JTextArea txtObjetivo;
     // End of variables declaration//GEN-END:variables
 }

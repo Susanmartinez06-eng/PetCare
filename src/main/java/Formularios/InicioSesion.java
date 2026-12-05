@@ -8,7 +8,7 @@ import javax.swing.JFrame;
 import CRUD.UsuarioDAO;
 import ModeloPadre.Usuario;
 import javax.swing.JOptionPane;
-
+import Formularios.RegistroAdministrador;
 /**
  *
  * @author amy10
@@ -82,6 +82,11 @@ public class InicioSesion extends javax.swing.JFrame {
         lblRegistrarse.setFont(new java.awt.Font("Garamond", 0, 15)); // NOI18N
         lblRegistrarse.setForeground(new java.awt.Color(119, 119, 119));
         lblRegistrarse.setText("¿No tienes una cuenta? Contacta al administrador.");
+        lblRegistrarse.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblRegistrarseMouseClicked(evt);
+            }
+        });
         panelLogin.add(lblRegistrarse, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 440, -1, 25));
 
         btnIniciarSesion.setBackground(new java.awt.Color(46, 139, 87));
@@ -187,6 +192,15 @@ public class InicioSesion extends javax.swing.JFrame {
         }
 
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
+
+    private void lblRegistrarseMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblRegistrarseMouseClicked
+        // TODO add your handling code here:
+        RegistroAdministrador registro = new RegistroAdministrador();
+registro.setLocationRelativeTo(null);
+registro.setVisible(true);
+
+this.dispose();
+    }//GEN-LAST:event_lblRegistrarseMouseClicked
 
     /**
      * @param args the command line arguments

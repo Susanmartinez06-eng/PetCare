@@ -13,7 +13,7 @@ import java.awt.Cursor;
 import java.awt.Font;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-
+import Formularios.InicioSesion;
 /**
  *
  * @author amy10
@@ -280,6 +280,11 @@ public class RegistroAdministrador extends javax.swing.JFrame {
         lblIniciarSesion.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblIniciarSesion.setText("¿Ya tienes una cuenta? Inicia sesión");
         lblIniciarSesion.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblIniciarSesion.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblIniciarSesionMouseClicked(evt);
+            }
+        });
         panelRegistro.add(lblIniciarSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 570, 600, 25));
 
         jPanel1.add(panelRegistro, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 30, 680, 620));
@@ -294,11 +299,11 @@ public class RegistroAdministrador extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1432, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1040, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 772, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -380,6 +385,15 @@ public class RegistroAdministrador extends javax.swing.JFrame {
         }
 
     }//GEN-LAST:event_btnRegistrarActionPerformed
+
+    private void lblIniciarSesionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblIniciarSesionMouseClicked
+        // TODO add your handling code here:
+        InicioSesion login = new InicioSesion();
+login.setLocationRelativeTo(null);
+login.setVisible(true);
+
+this.dispose();
+    }//GEN-LAST:event_lblIniciarSesionMouseClicked
 
     /**
      * @param args the command line arguments

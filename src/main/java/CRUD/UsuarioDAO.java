@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package CRUD;
+
 import BdConexion.Conexion;
 import ModeloPadre.Usuario;
 import java.sql.Connection;
@@ -15,99 +16,144 @@ import javax.crypto.spec.PBEKeySpec;
 import java.util.Base64;
 import java.security.MessageDigest;
 import java.sql.ResultSet;
+import java.sql.Statement;
 
 /**
  *
  * @author amy10
  */
 public class UsuarioDAO {
+
     public boolean registrar(Usuario usuario) {
 
         String sql = "INSERT INTO usuarios "
                 + "(id_rol, nombre, usuario, correo, contrasena) "
                 + "VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = Conexion.conectar()) {
 
-            ps.setInt(1, usuario.getIdRol());
-            ps.setString(2, usuario.getNombre());
-            ps.setString(3, usuario.getUsuario());
-            ps.setString(4, usuario.getCorreo());
-            ps.setString(5, encriptarContrasena(usuario.getPassword()));
+            con.setAutoCommit(false);
 
-            ps.executeUpdate();
+            try {
 
-            return true;
+                int idUsuario;
+
+                try (PreparedStatement ps = con.prepareStatement(
+                        sql, Statement.RETURN_GENERATED_KEYS)) {
+
+                    ps.setInt(1, usuario.getIdRol());
+                    ps.setString(2, usuario.getNombre());
+                    ps.setString(3, usuario.getUsuario());
+                    ps.setString(4, usuario.getCorreo());
+                    ps.setString(5, encriptarContrasena(usuario.getPassword()));
+
+                    ps.executeUpdate();
+
+                    try (ResultSet rs = ps.getGeneratedKeys()) {
+
+                        if (rs.next()) {
+                            idUsuario = rs.getInt(1);
+                        } else {
+                            throw new SQLException(
+                                    "No se pudo obtener el ID del usuario");
+                        }
+                    }
+                }
+
+                if (usuario.getIdRol() == 2) {
+
+                    String sqlVeterinario = "INSERT INTO veterinarios "
+                            + "(id_usuario, nombre) VALUES (?, ?)";
+
+                    try (PreparedStatement psVet
+                            = con.prepareStatement(sqlVeterinario)) {
+
+                        psVet.setInt(1, idUsuario);
+                        psVet.setString(2, usuario.getNombre());
+
+                        psVet.executeUpdate();
+                    }
+                }
+
+                con.commit();
+                return true;
+
+            } catch (Exception e) {
+
+                con.rollback();
+                throw e;
+            }
 
         } catch (Exception e) {
+
             javax.swing.JOptionPane.showMessageDialog(
                     null, "Error al registrar usuario: " + e.getMessage()
             );
+
             return false;
         }
     }
     
     
-public Usuario iniciarSesion(String usuario, String contrasena) {
 
-    String sql = "SELECT id_usuario, id_rol, nombre, usuario, correo, "
-            + "contrasena, estado FROM usuarios "
-            + "WHERE usuario = ? AND estado = 1";
 
-    try (Connection con = Conexion.conectar();
-         PreparedStatement ps = con.prepareStatement(sql)) {
+    public Usuario iniciarSesion(String usuario, String contrasena) {
 
-        ps.setString(1, usuario);
+        String sql = "SELECT id_usuario, id_rol, nombre, usuario, correo, "
+                + "contrasena, estado FROM usuarios "
+                + "WHERE usuario = ? AND estado = 1";
 
-        try (ResultSet rs = ps.executeQuery()) {
+        try (Connection con = Conexion.conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
 
-            if (rs.next()) {
+            ps.setString(1, usuario);
 
-                String contrasenaGuardada = rs.getString("contrasena");
+            try (ResultSet rs = ps.executeQuery()) {
 
-                String[] partes = contrasenaGuardada.split(":");
+                if (rs.next()) {
 
-                byte[] salt = Base64.getDecoder().decode(partes[0]);
-                byte[] hashGuardado = Base64.getDecoder().decode(partes[1]);
+                    String contrasenaGuardada = rs.getString("contrasena");
 
-                KeySpec spec = new PBEKeySpec(
-                        contrasena.toCharArray(), salt, 65536, 256
-                );
+                    String[] partes = contrasenaGuardada.split(":");
 
-                SecretKeyFactory factory =
-                        SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+                    byte[] salt = Base64.getDecoder().decode(partes[0]);
+                    byte[] hashGuardado = Base64.getDecoder().decode(partes[1]);
 
-                byte[] hashIngresado =
-                        factory.generateSecret(spec).getEncoded();
+                    KeySpec spec = new PBEKeySpec(
+                            contrasena.toCharArray(), salt, 65536, 256
+                    );
 
-                if (MessageDigest.isEqual(hashGuardado, hashIngresado)) {
+                    SecretKeyFactory factory
+                            = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
 
-                    Usuario usuarioEncontrado = new Usuario();
+                    byte[] hashIngresado
+                            = factory.generateSecret(spec).getEncoded();
 
-                    usuarioEncontrado.setIdUsuario(rs.getInt("id_usuario"));
-                    usuarioEncontrado.setIdRol(rs.getInt("id_rol"));
-                    usuarioEncontrado.setNombre(rs.getString("nombre"));
-                    usuarioEncontrado.setUsuario(rs.getString("usuario"));
-                    usuarioEncontrado.setCorreo(rs.getString("correo"));
-                    usuarioEncontrado.setEstado(rs.getInt("estado"));
+                    if (MessageDigest.isEqual(hashGuardado, hashIngresado)) {
 
-                    return usuarioEncontrado;
+                        Usuario usuarioEncontrado = new Usuario();
+
+                        usuarioEncontrado.setIdUsuario(rs.getInt("id_usuario"));
+                        usuarioEncontrado.setIdRol(rs.getInt("id_rol"));
+                        usuarioEncontrado.setNombre(rs.getString("nombre"));
+                        usuarioEncontrado.setUsuario(rs.getString("usuario"));
+                        usuarioEncontrado.setCorreo(rs.getString("correo"));
+                        usuarioEncontrado.setEstado(rs.getInt("estado"));
+
+                        return usuarioEncontrado;
+                    }
                 }
+
             }
 
+        } catch (Exception e) {
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    null, "Error al iniciar sesión: " + e.getMessage()
+            );
         }
 
-    } catch (Exception e) {
-
-        javax.swing.JOptionPane.showMessageDialog(
-                null, "Error al iniciar sesión: " + e.getMessage()
-        );
+        return null;
     }
-
-    return null;
-}
-
 
     private String encriptarContrasena(String contrasena) throws Exception {
 
@@ -118,8 +164,8 @@ public Usuario iniciarSesion(String usuario, String contrasena) {
                 contrasena.toCharArray(), salt, 65536, 256
         );
 
-        SecretKeyFactory factory =
-                SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+        SecretKeyFactory factory
+                = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
 
         byte[] hash = factory.generateSecret(spec).getEncoded();
 

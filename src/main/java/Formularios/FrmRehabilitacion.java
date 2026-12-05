@@ -5,21 +5,67 @@
 package Formularios;
 
 import javax.swing.JFrame;
+import CRUD.RehabilitacionDAO;
+import CRUD.MascotaDAO;
+import CRUD.VeterinarioDAO;
+import ModeloPadre.Rehabilitacion;
+import javax.swing.JOptionPane;
+import java.sql.Date;
 
 /**
  *
  * @author amy10
  */
 public class FrmRehabilitacion extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmRehabilitacion.class.getName());
+    private RehabilitacionDAO rehabilitacionDAO = new RehabilitacionDAO();
+    private MascotaDAO mascotaDAO = new MascotaDAO();
+    private VeterinarioDAO veterinarioDAO = new VeterinarioDAO();
 
     /**
      * Creates new form FrmRehabilitacion
      */
     public FrmRehabilitacion() {
         initComponents();
+        cargarMascotas();
+        cargarVeterinarios();
+        tableRehabilitacion.setModel(rehabilitacionDAO.listar());
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+    }
+
+    private void cargarMascotas() {
+
+        cmbMascota.removeAllItems();
+
+        java.util.List<ModeloPadre.Mascota> mascotas
+                = mascotaDAO.listar();
+
+        for (ModeloPadre.Mascota mascota : mascotas) {
+
+            cmbMascota.addItem(
+                    mascota.getIdMascota()
+                    + " - "
+                    + mascota.getNombre()
+            );
+        }
+    }
+
+    private void cargarVeterinarios() {
+
+        cmbVeterinario.removeAllItems();
+
+        java.util.List<ModeloPadre.Veterinario> veterinarios
+                = veterinarioDAO.listar();
+
+        for (ModeloPadre.Veterinario veterinario : veterinarios) {
+
+            cmbVeterinario.addItem(
+                    veterinario.getIdVeterinario()
+                    + " - "
+                    + veterinario.getNombre()
+            );
+        }
     }
 
     /**
@@ -31,21 +77,474 @@ public class FrmRehabilitacion extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        panelPrincipal = new javax.swing.JPanel();
+        panelEncabezado = new javax.swing.JPanel();
+        lblTitulo = new javax.swing.JLabel();
+        lblSubtitulo = new javax.swing.JLabel();
+        btnVolver = new javax.swing.JButton();
+        panelFormulario = new javax.swing.JPanel();
+        lblDatos = new javax.swing.JLabel();
+        lblIdRehabilitacion = new javax.swing.JLabel();
+        lblMascota = new javax.swing.JLabel();
+        lblFechaSesion = new javax.swing.JLabel();
+        lblTipoSesion = new javax.swing.JLabel();
+        lblDescripcion = new javax.swing.JLabel();
+        lblProgreso = new javax.swing.JLabel();
+        txtIdRehabilitacion = new javax.swing.JTextField();
+        txtFechaSesion = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtProgreso = new javax.swing.JTextArea();
+        cmbMascota = new javax.swing.JComboBox<>();
+        cmbTipoSesion = new javax.swing.JComboBox<>();
+        btnGuardar = new javax.swing.JButton();
+        btnActualizar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
+        cmbVeterinario = new javax.swing.JComboBox<>();
+        lblVeterinario = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txtDescripcion = new javax.swing.JTextArea();
+        panelTabla = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tableRehabilitacion = new javax.swing.JTable();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setSize(new java.awt.Dimension(1378, 772));
+
+        panelPrincipal.setBackground(new java.awt.Color(241, 246, 242));
+        panelPrincipal.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        panelEncabezado.setBackground(new java.awt.Color(27, 94, 59));
+        panelEncabezado.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblTitulo.setFont(new java.awt.Font("Garamond", 1, 36)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitulo.setText("Gestión de rehabilitación");
+        panelEncabezado.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, -1, -1));
+
+        lblSubtitulo.setFont(new java.awt.Font("Garamond", 0, 14)); // NOI18N
+        lblSubtitulo.setForeground(new java.awt.Color(220, 239, 226));
+        lblSubtitulo.setText("Seguimiento de terapias y recuperación");
+        panelEncabezado.add(lblSubtitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, -1, -1));
+
+        btnVolver.setBackground(new java.awt.Color(27, 94, 59));
+        btnVolver.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolver.setText("Volver al menú");
+        btnVolver.setBorderPainted(false);
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
+        panelEncabezado.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(1170, 30, -1, -1));
+
+        panelPrincipal.add(panelEncabezado, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1378, 85));
+
+        panelFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        panelFormulario.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblDatos.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblDatos.setText("Datos de rehabilitación");
+        panelFormulario.add(lblDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 15, 370, 30));
+
+        lblIdRehabilitacion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblIdRehabilitacion.setText("ID de rehabilitación");
+        panelFormulario.add(lblIdRehabilitacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 55, 170, 20));
+
+        lblMascota.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblMascota.setText("Mascota");
+        panelFormulario.add(lblMascota, new org.netbeans.lib.awtextra.AbsoluteConstraints(205, 55, 190, 20));
+
+        lblFechaSesion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblFechaSesion.setText("Fecha de sesión");
+        panelFormulario.add(lblFechaSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 170, 20));
+
+        lblTipoSesion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblTipoSesion.setText("Tipo de sesión");
+        panelFormulario.add(lblTipoSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 185, 170, 20));
+
+        lblDescripcion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblDescripcion.setText("Descripción");
+        panelFormulario.add(lblDescripcion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 315, 380, 20));
+
+        lblProgreso.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblProgreso.setText("Progreso");
+        panelFormulario.add(lblProgreso, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 405, 380, 20));
+
+        txtIdRehabilitacion.setEditable(false);
+        txtIdRehabilitacion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        panelFormulario.add(txtIdRehabilitacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 78, 170, 32));
+
+        txtFechaSesion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        txtFechaSesion.setText("AAAA-MM-DD");
+        panelFormulario.add(txtFechaSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 273, 170, 32));
+
+        txtProgreso.setColumns(20);
+        txtProgreso.setRows(5);
+        jScrollPane1.setViewportView(txtProgreso);
+
+        panelFormulario.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 428, 380, 55));
+
+        cmbMascota.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        cmbMascota.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        panelFormulario.add(cmbMascota, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 80, 195, 32));
+
+        cmbTipoSesion.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        cmbTipoSesion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Fisioterapia", "Hidroterapia", "Masoterapia", "Electroterapia", "Terapia de movilidad", "Ejercicios de fortalecimiento", "Terapia postoperatoria", "Rehabilitación neurológica", "Terapia de recuperación muscular", "Terapia de equilibrio y coordinación" }));
+        panelFormulario.add(cmbTipoSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 208, 380, 32));
+
+        btnGuardar.setBackground(new java.awt.Color(46, 139, 87));
+        btnGuardar.setFont(new java.awt.Font("Garamond", 1, 18)); // NOI18N
+        btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
+        btnGuardar.setText("Guardar");
+        btnGuardar.setBorderPainted(false);
+        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnGuardar.setFocusable(false);
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
+        panelFormulario.add(btnGuardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 495, 180, 38));
+
+        btnActualizar.setBackground(new java.awt.Color(27, 94, 59));
+        btnActualizar.setFont(new java.awt.Font("Garamond", 1, 18)); // NOI18N
+        btnActualizar.setForeground(new java.awt.Color(255, 255, 255));
+        btnActualizar.setText("Actualizar");
+        btnActualizar.setBorderPainted(false);
+        btnActualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnActualizar.setFocusable(false);
+        btnActualizar.addActionListener(this::btnActualizarActionPerformed);
+        panelFormulario.add(btnActualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 495, 190, 38));
+
+        btnEliminar.setBackground(new java.awt.Color(192, 57, 43));
+        btnEliminar.setFont(new java.awt.Font("Garamond", 1, 18)); // NOI18N
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEliminar.setText("Eliminar");
+        btnEliminar.setBorderPainted(false);
+        btnEliminar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnEliminar.setFocusable(false);
+        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
+        panelFormulario.add(btnEliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 545, 180, 38));
+
+        btnLimpiar.setBackground(new java.awt.Color(232, 239, 234));
+        btnLimpiar.setFont(new java.awt.Font("Garamond", 1, 18)); // NOI18N
+        btnLimpiar.setForeground(new java.awt.Color(51, 51, 51));
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.setBorderPainted(false);
+        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnLimpiar.setFocusable(false);
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
+        panelFormulario.add(btnLimpiar, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 545, 190, 38));
+
+        cmbVeterinario.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        cmbVeterinario.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        panelFormulario.add(cmbVeterinario, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 143, 380, 32));
+
+        lblVeterinario.setFont(new java.awt.Font("Garamond", 0, 18)); // NOI18N
+        lblVeterinario.setText("Veterinario responsable");
+        panelFormulario.add(lblVeterinario, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 170, 20));
+
+        txtDescripcion.setColumns(20);
+        txtDescripcion.setRows(5);
+        jScrollPane3.setViewportView(txtDescripcion);
+
+        panelFormulario.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 338, 380, 55));
+
+        panelPrincipal.add(panelFormulario, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 110, 420, 610));
+
+        panelTabla.setBackground(new java.awt.Color(255, 255, 255));
+        panelTabla.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setFont(new java.awt.Font("Garamond", 1, 18)); // NOI18N
+        jLabel1.setText("Procesos de rehabilitación registrados");
+        panelTabla.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
+
+        jScrollPane2.setToolTipText("Tabla de registros");
+
+        tableRehabilitacion.setFont(new java.awt.Font("Garamond", 0, 14)); // NOI18N
+        tableRehabilitacion.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Mascota", "Veterinario", "Tipo de sesión", "Fecha de sesión", "Descripción", "Progreso"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tableRehabilitacion.setName("Tabla de registros"); // NOI18N
+        tableRehabilitacion.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tableRehabilitacionMouseClicked(evt);
+            }
+        });
+        jScrollPane2.setViewportView(tableRehabilitacion);
+
+        panelTabla.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 830, 540));
+
+        panelPrincipal.add(panelTabla, new org.netbeans.lib.awtextra.AbsoluteConstraints(475, 110, 875, 610));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(panelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 1378, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(panelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 772, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        // TODO add your handling code here:
+        MenuPrincipal menu = new MenuPrincipal();
+        menu.setLocationRelativeTo(null);
+        menu.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+        try {
+
+            if (cmbMascota.getSelectedItem() == null
+                    || cmbVeterinario.getSelectedItem() == null
+                    || cmbTipoSesion.getSelectedItem() == null
+                    || txtFechaSesion.getText().trim().isEmpty()) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Complete los campos obligatorios.");
+                return;
+            }
+
+            int idMascota = Integer.parseInt(
+                    cmbMascota.getSelectedItem().toString().split(" - ")[0]);
+
+            int idVeterinario = Integer.parseInt(
+                    cmbVeterinario.getSelectedItem().toString().split(" - ")[0]);
+
+            Rehabilitacion rehabilitacion = new Rehabilitacion();
+
+            rehabilitacion.setIdMascota(idMascota);
+            rehabilitacion.setIdVeterinario(idVeterinario);
+            rehabilitacion.setTipoSesion(
+                    cmbTipoSesion.getSelectedItem().toString());
+            rehabilitacion.setFechaSesion(
+                    Date.valueOf(txtFechaSesion.getText().trim()));
+            rehabilitacion.setDescripcion(txtDescripcion.getText().trim());
+            rehabilitacion.setProgreso(txtProgreso.getText().trim());
+
+            if (rehabilitacionDAO.registrar(rehabilitacion)) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Sesión de rehabilitación registrada correctamente.");
+
+                tableRehabilitacion.setModel(rehabilitacionDAO.listar());
+
+                txtIdRehabilitacion.setText("");
+                cmbMascota.setSelectedIndex(-1);
+                cmbVeterinario.setSelectedIndex(-1);
+                cmbTipoSesion.setSelectedIndex(-1);
+                txtFechaSesion.setText("");
+                txtDescripcion.setText("");
+                txtProgreso.setText("");
+
+            } else {
+
+                JOptionPane.showMessageDialog(this,
+                        "No se pudo registrar la sesión.");
+            }
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(this,
+                    "La fecha debe tener el formato AAAA-MM-DD. Ejemplo: 2026-12-04.");
+        }
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        // TODO add your handling code here:
+        try {
+
+            if (txtIdRehabilitacion.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this,
+                        "Seleccione un registro de la tabla.");
+                return;
+            }
+
+            if (cmbMascota.getSelectedItem() == null
+                    || cmbVeterinario.getSelectedItem() == null
+                    || cmbTipoSesion.getSelectedItem() == null
+                    || txtFechaSesion.getText().trim().isEmpty()) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Complete los campos obligatorios.");
+                return;
+            }
+
+            Rehabilitacion rehabilitacion = new Rehabilitacion();
+
+            rehabilitacion.setIdRehabilitacion(
+                    Integer.parseInt(txtIdRehabilitacion.getText().trim()));
+
+            rehabilitacion.setIdMascota(Integer.parseInt(
+                    cmbMascota.getSelectedItem().toString().split(" - ")[0]));
+
+            rehabilitacion.setIdVeterinario(Integer.parseInt(
+                    cmbVeterinario.getSelectedItem().toString().split(" - ")[0]));
+
+            rehabilitacion.setTipoSesion(
+                    cmbTipoSesion.getSelectedItem().toString());
+
+            rehabilitacion.setFechaSesion(
+                    Date.valueOf(txtFechaSesion.getText().trim()));
+
+            rehabilitacion.setDescripcion(txtDescripcion.getText().trim());
+            rehabilitacion.setProgreso(txtProgreso.getText().trim());
+
+            if (rehabilitacionDAO.actualizar(rehabilitacion)) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Rehabilitación actualizada correctamente.");
+
+                tableRehabilitacion.setModel(rehabilitacionDAO.listar());
+
+            } else {
+
+                JOptionPane.showMessageDialog(this,
+                        "No se pudo actualizar el registro.");
+            }
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(this,
+                    "El ID del registro no es válido.");
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(this,
+                    "La fecha debe tener el formato AAAA-MM-DD. Ejemplo: 2026-12-04.");
+        }
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        // TODO add your handling code here:
+        if (txtIdRehabilitacion.getText().trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Seleccione un registro para eliminar.");
+            return;
+        }
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Está seguro de eliminar esta sesión de rehabilitación?",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (respuesta == JOptionPane.YES_OPTION) {
+
+            try {
+
+                int id = Integer.parseInt(txtIdRehabilitacion.getText().trim());
+
+                if (rehabilitacionDAO.eliminar(id)) {
+
+                    JOptionPane.showMessageDialog(this,
+                            "Registro eliminado correctamente.");
+
+                    tableRehabilitacion.setModel(rehabilitacionDAO.listar());
+
+                    txtIdRehabilitacion.setText("");
+                    cmbMascota.setSelectedIndex(-1);
+                    cmbVeterinario.setSelectedIndex(-1);
+                    cmbTipoSesion.setSelectedIndex(-1);
+                    txtFechaSesion.setText("");
+                    txtDescripcion.setText("");
+                    txtProgreso.setText("");
+
+                } else {
+
+                    JOptionPane.showMessageDialog(this,
+                            "No se pudo eliminar el registro.");
+                }
+
+            } catch (NumberFormatException e) {
+
+                JOptionPane.showMessageDialog(this,
+                        "El ID no es válido.");
+            }
+        }
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        // TODO add your handling code here:
+
+        txtIdRehabilitacion.setText("");
+        cmbMascota.setSelectedIndex(-1);
+        cmbVeterinario.setSelectedIndex(-1);
+        cmbTipoSesion.setSelectedIndex(-1);
+        txtFechaSesion.setText("");
+        txtDescripcion.setText("");
+        txtProgreso.setText("");
+
+        tableRehabilitacion.clearSelection();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void tableRehabilitacionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableRehabilitacionMouseClicked
+        // TODO add your handling code here:
+        
+    int fila = tableRehabilitacion.getSelectedRow();
+
+    if (fila >= 0) {
+
+        txtIdRehabilitacion.setText(
+                tableRehabilitacion.getValueAt(fila, 0).toString());
+
+        String mascota = tableRehabilitacion.getValueAt(fila, 1).toString();
+
+        for (int i = 0; i < cmbMascota.getItemCount(); i++) {
+
+            if (cmbMascota.getItemAt(i).endsWith(" - " + mascota)) {
+                cmbMascota.setSelectedIndex(i);
+                break;
+            }
+        }
+
+        String veterinario = tableRehabilitacion.getValueAt(fila, 2).toString();
+
+        for (int i = 0; i < cmbVeterinario.getItemCount(); i++) {
+
+            if (cmbVeterinario.getItemAt(i).endsWith(" - " + veterinario)) {
+                cmbVeterinario.setSelectedIndex(i);
+                break;
+            }
+        }
+
+        cmbTipoSesion.setSelectedItem(
+                tableRehabilitacion.getValueAt(fila, 3).toString());
+
+        txtFechaSesion.setText(
+                tableRehabilitacion.getValueAt(fila, 4).toString());
+
+        Object descripcion = tableRehabilitacion.getValueAt(fila, 5);
+        txtDescripcion.setText(
+                descripcion == null ? "" : descripcion.toString());
+
+        Object progreso = tableRehabilitacion.getValueAt(fila, 6);
+        txtProgreso.setText(
+                progreso == null ? "" : progreso.toString());
+    }
+    }//GEN-LAST:event_tableRehabilitacionMouseClicked
 
     /**
      * @param args the command line arguments
@@ -73,5 +572,36 @@ public class FrmRehabilitacion extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnActualizar;
+    private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnGuardar;
+    private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnVolver;
+    private javax.swing.JComboBox<String> cmbMascota;
+    private javax.swing.JComboBox<String> cmbTipoSesion;
+    private javax.swing.JComboBox<String> cmbVeterinario;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JLabel lblDatos;
+    private javax.swing.JLabel lblDescripcion;
+    private javax.swing.JLabel lblFechaSesion;
+    private javax.swing.JLabel lblIdRehabilitacion;
+    private javax.swing.JLabel lblMascota;
+    private javax.swing.JLabel lblProgreso;
+    private javax.swing.JLabel lblSubtitulo;
+    private javax.swing.JLabel lblTipoSesion;
+    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JLabel lblVeterinario;
+    private javax.swing.JPanel panelEncabezado;
+    private javax.swing.JPanel panelFormulario;
+    private javax.swing.JPanel panelPrincipal;
+    private javax.swing.JPanel panelTabla;
+    private javax.swing.JTable tableRehabilitacion;
+    private javax.swing.JTextArea txtDescripcion;
+    private javax.swing.JTextField txtFechaSesion;
+    private javax.swing.JTextField txtIdRehabilitacion;
+    private javax.swing.JTextArea txtProgreso;
     // End of variables declaration//GEN-END:variables
 }

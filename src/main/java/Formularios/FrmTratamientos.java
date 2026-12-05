@@ -24,7 +24,7 @@ public class FrmTratamientos extends JFrame {
 
     private JButton btnGuardar;
     private JButton btnLimpiar;
-    private JButton btnCerrar;
+    private JButton btnMenu;
 
     private final Color FONDO = new Color(239, 248, 250);
     private final Color AZUL = new Color(35, 116, 135);
@@ -33,7 +33,8 @@ public class FrmTratamientos extends JFrame {
     public FrmTratamientos() {
 
         setTitle("PETCARE 360 - Tratamientos");
-        setSize(850, 650);
+        setSize(1378, 772);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -118,11 +119,11 @@ public class FrmTratamientos extends JFrame {
 
         btnGuardar = crearBoton("GUARDAR", AZUL);
         btnLimpiar = crearBoton("LIMPIAR", VERDE);
-        btnCerrar = crearBoton("CERRAR", new Color(100, 115, 120));
+        btnMenu = crearBoton("VOLVER AL MENÚ", new Color(27, 94, 59));
 
         panelBotones.add(btnGuardar);
         panelBotones.add(btnLimpiar);
-        panelBotones.add(btnCerrar);
+        panelBotones.add(btnMenu);
 
         gbc.gridx = 0;
         gbc.gridy = 6;
@@ -140,7 +141,13 @@ public class FrmTratamientos extends JFrame {
         // EVENTOS
         btnGuardar.addActionListener(e -> guardarTratamiento());
         btnLimpiar.addActionListener(e -> limpiarCampos());
-        btnCerrar.addActionListener(e -> dispose());
+        btnMenu.addActionListener(e -> {
+            MenuPrincipal menu = new MenuPrincipal();
+            menu.setExtendedState(JFrame.MAXIMIZED_BOTH);
+            menu.setLocationRelativeTo(null);
+            menu.setVisible(true);
+            dispose();
+        });
     }
 
     private JTextField crearTexto() {

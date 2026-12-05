@@ -5,6 +5,7 @@
 package Formularios;
 
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -191,6 +192,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         btnCerrarSesion.setBorder(null);
         btnCerrarSesion.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCerrarSesion.setFocusable(false);
+        btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
         panelMenu.add(btnCerrarSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 690, 230, 40));
 
         panelPrincipal.add(panelMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 772));
@@ -248,26 +250,26 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
     private void btnExpedientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExpedientesActionPerformed
         // TODO add your handling code here:
-        /**FrmPropietarios formulario = new FrmPropietarios();
+        FrmExpedientes formulario = new FrmExpedientes();
         formulario.setLocationRelativeTo(null);
         formulario.setVisible(true);
-        this.dispose();*/
+        this.dispose();
     }//GEN-LAST:event_btnExpedientesActionPerformed
 
     private void btnVacunasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVacunasActionPerformed
         // TODO add your handling code here:
-       /** FrmPropietarios formulario = new FrmPropietarios();
+        FrmVacunas formulario = new FrmVacunas();
         formulario.setLocationRelativeTo(null);
         formulario.setVisible(true);
-        this.dispose();*/
+        this.dispose();
     }//GEN-LAST:event_btnVacunasActionPerformed
 
     private void btnTratamientosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTratamientosActionPerformed
         // TODO add your handling code here:
-        /**FrmPropietarios formulario = new FrmPropietarios();
+        FrmTratamientos formulario = new FrmTratamientos();
         formulario.setLocationRelativeTo(null);
         formulario.setVisible(true);
-        this.dispose();*/
+        this.dispose();
     }//GEN-LAST:event_btnTratamientosActionPerformed
 
     private void btnNutricionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNutricionActionPerformed
@@ -288,27 +290,48 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
     private void btnCitasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCitasActionPerformed
         // TODO add your handling code here:
-        /**FrmPropietarios formulario = new FrmPropietarios();
+        FrmCitas formulario = new FrmCitas();
         formulario.setLocationRelativeTo(null);
         formulario.setVisible(true);
-        this.dispose();*/
+        this.dispose();
     }//GEN-LAST:event_btnCitasActionPerformed
 
     private void btnConsultasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultasActionPerformed
         // TODO add your handling code here:
-       /** FrmPropietarios formulario = new FrmPropietarios();
+        FrmConsultas formulario = new FrmConsultas();
         formulario.setLocationRelativeTo(null);
         formulario.setVisible(true);
-        this.dispose();*/
+        this.dispose();
     }//GEN-LAST:event_btnConsultasActionPerformed
 
     private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
         // TODO add your handling code here:
-        /**FrmPropietarios formulario = new FrmPropietarios();
+        FrmInventario formulario = new FrmInventario();
         formulario.setLocationRelativeTo(null);
         formulario.setVisible(true);
-        this.dispose();*/
+        this.dispose();
     }//GEN-LAST:event_btnInventarioActionPerformed
+
+    private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
+        // TODO add your handling code here:
+
+        int opcion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Está seguro de que desea cerrar sesión?",
+                "Cerrar sesión",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (opcion == JOptionPane.YES_OPTION) {
+
+            InicioSesion login = new InicioSesion();
+            login.setLocationRelativeTo(null);
+            login.setVisible(true);
+
+            this.dispose();
+        }
+    }//GEN-LAST:event_btnCerrarSesionActionPerformed
 
     /**
      * @param args the command line arguments

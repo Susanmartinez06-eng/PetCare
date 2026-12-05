@@ -23,7 +23,8 @@ public class FrmInventario extends JFrame {
 
     public FrmInventario() {
         setTitle("PETCARE 360 - Inventario");
-        setSize(850, 720);
+        setSize(1378, 772);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -111,15 +112,21 @@ public class FrmInventario extends JFrame {
 
         JButton btnGuardar = crearBoton("GUARDAR", AZUL);
         JButton btnLimpiar = crearBoton("LIMPIAR", VERDE);
-        JButton btnCerrar = crearBoton("CERRAR", new Color(100, 115, 120));
+        JButton btnMenu = crearBoton("VOLVER AL MENÚ", new Color(27, 94, 59));
 
         btnGuardar.addActionListener(e -> guardarProducto());
         btnLimpiar.addActionListener(e -> limpiarCampos());
-        btnCerrar.addActionListener(e -> dispose());
+        btnMenu.addActionListener(e -> {
+            MenuPrincipal menu = new MenuPrincipal();
+            menu.setExtendedState(JFrame.MAXIMIZED_BOTH);
+            menu.setLocationRelativeTo(null);
+            menu.setVisible(true);
+            dispose();
+        });
 
         botones.add(btnGuardar);
         botones.add(btnLimpiar);
-        botones.add(btnCerrar);
+        botones.add(btnMenu);
 
         principal.add(encabezado, BorderLayout.NORTH);
         principal.add(contenido, BorderLayout.CENTER);

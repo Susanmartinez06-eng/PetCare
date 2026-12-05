@@ -2,8 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
-
 package Formularios;
 
 import javax.swing.*;
@@ -27,7 +25,7 @@ public class FrmVacunas extends JFrame {
 
     private JButton btnGuardar;
     private JButton btnLimpiar;
-    private JButton btnCerrar;
+    private JButton btnMenu;
 
     private final Color FONDO = new Color(239, 248, 250);
     private final Color AZUL = new Color(35, 116, 135);
@@ -37,9 +35,10 @@ public class FrmVacunas extends JFrame {
     public FrmVacunas() {
 
         setTitle("PETCARE 360 | Control de Vacunas");
-        setSize(850, 700);
+        setSize(1378, 772);
         setMinimumSize(new Dimension(800, 650));
         setLocationRelativeTo(null);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         JPanel principal = new JPanel(new BorderLayout(20, 20));
@@ -128,18 +127,23 @@ public class FrmVacunas extends JFrame {
 
         btnGuardar = crearBoton("GUARDAR", AZUL);
         btnLimpiar = crearBoton("LIMPIAR", VERDE);
-        btnCerrar = crearBoton("CERRAR", new Color(110, 125, 130));
-
+        btnMenu = crearBoton("VOLVER AL MENÚ", new Color(27, 94, 59));
+        
         panelBotones.add(btnGuardar);
         panelBotones.add(btnLimpiar);
-        panelBotones.add(btnCerrar);
+        panelBotones.add(btnMenu);
 
         principal.add(panelBotones, BorderLayout.SOUTH);
 
         btnGuardar.addActionListener(e -> guardarVacuna());
         btnLimpiar.addActionListener(e -> limpiarCampos());
-        btnCerrar.addActionListener(e -> dispose());
-
+        btnMenu.addActionListener(e -> {
+            MenuPrincipal menu = new MenuPrincipal();
+            menu.setExtendedState(JFrame.MAXIMIZED_BOTH);
+            menu.setLocationRelativeTo(null);
+            menu.setVisible(true);
+            dispose();
+        });
         add(principal);
     }
 
@@ -254,8 +258,8 @@ public class FrmVacunas extends JFrame {
             Date fechaProxima = proxima.isEmpty()
                     ? null : Date.valueOf(proxima);
 
-            String idVeterinarioTexto =
-                    txtIdVeterinario.getText().trim();
+            String idVeterinarioTexto
+                    = txtIdVeterinario.getText().trim();
 
             Integer idVeterinario = idVeterinarioTexto.isEmpty()
                     ? null : Integer.valueOf(idVeterinarioTexto);
@@ -265,8 +269,7 @@ public class FrmVacunas extends JFrame {
                     + "fecha_aplicacion, proxima_aplicacion, observaciones) "
                     + "VALUES (?, ?, ?, ?, ?, ?)";
 
-            try (Connection conexion = BdConexion.Conexion.conectar();
-                 PreparedStatement ps = conexion.prepareStatement(sql)) {
+            try (Connection conexion = BdConexion.Conexion.conectar(); PreparedStatement ps = conexion.prepareStatement(sql)) {
 
                 ps.setInt(1, idMascota);
 
@@ -319,9 +322,9 @@ public class FrmVacunas extends JFrame {
 
     public static void main(String[] args) {
 
-        SwingUtilities.invokeLater(() ->
-                new FrmVacunas().setVisible(true));
+        SwingUtilities.invokeLater(()
+                -> new FrmVacunas().setVisible(true));
     }
-    
+
 }
 //k

@@ -19,12 +19,167 @@ public class FrmPropietarios extends javax.swing.JFrame {
      * Creates new form FrmPropietarios
      */
     public FrmPropietarios() {
-    initComponents();
-    aplicarEstilo();
-    agregarScroll();
-    cargarTablaPropietarios();
-    this.setExtendedState(JFrame.MAXIMIZED_BOTH);
-}
+        initComponents();
+        aplicarEstilo();
+        agregarScroll();
+        cargarTablaPropietarios();
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+    }
+
+    private void aplicarEstilo() {
+
+        java.awt.Color fondo = new java.awt.Color(239, 248, 250);
+        java.awt.Color azul = new java.awt.Color(35, 116, 135);
+        java.awt.Color verde = new java.awt.Color(73, 165, 145);
+        java.awt.Color blanco = java.awt.Color.WHITE;
+
+        // Ventana principal
+        setTitle("PETCARE 360 - Gestión de propietarios");
+        getContentPane().setBackground(fondo);
+
+        // Título principal
+        jLabel1.setText("PETCARE 360 - REGISTRO DE PROPIETARIOS");
+        jLabel1.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.BOLD, 25));
+        jLabel1.setForeground(azul);
+
+        // Etiquetas
+        java.awt.Font fuenteEtiquetas
+                = new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14);
+
+        jLabel2.setFont(fuenteEtiquetas);
+        jLabel3.setFont(fuenteEtiquetas);
+        jLabel4.setFont(fuenteEtiquetas);
+        jLabel5.setFont(fuenteEtiquetas);
+        jLabel6.setFont(fuenteEtiquetas);
+
+        jLabel2.setForeground(azul);
+        jLabel3.setForeground(azul);
+        jLabel4.setForeground(azul);
+        jLabel5.setForeground(azul);
+        jLabel6.setForeground(azul);
+
+        jLabel4.setText("Correo electrónico:");
+
+        // Campos de texto
+        estilizarCampo(txtNombre);
+        estilizarCampo(txtTelefono);
+        estilizarCampo(txtCorreo);
+        estilizarCampo(txtDireccion);
+        estilizarCampo(txtIdPropietario);
+
+        // Botones
+        estilizarBoton(btnGuardar, verde);
+        estilizarBoton(btnModificar, azul);
+        estilizarBoton(btnEliminar,
+                new java.awt.Color(190, 75, 75));
+        estilizarBoton(btnBuscar,
+                new java.awt.Color(45, 145, 160));
+        estilizarBoton(btnLimpiar,
+                new java.awt.Color(110, 125, 135));
+        estilizarBoton(btnMenu, new java.awt.Color(27, 94, 59));
+
+        // Tabla de propietarios
+        tablaPropietarios.setRowHeight(32);
+        tablaPropietarios.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.PLAIN, 13));
+
+        tablaPropietarios.setForeground(
+                new java.awt.Color(55, 70, 75));
+
+        tablaPropietarios.setBackground(blanco);
+
+        tablaPropietarios.setSelectionBackground(
+                new java.awt.Color(190, 230, 225));
+
+        tablaPropietarios.setSelectionForeground(azul);
+
+        tablaPropietarios.setGridColor(
+                new java.awt.Color(220, 235, 238));
+
+        tablaPropietarios.setShowGrid(true);
+        tablaPropietarios.setFillsViewportHeight(true);
+
+        // Encabezado de la tabla
+        tablaPropietarios.getTableHeader().setFont(
+                new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+
+        tablaPropietarios.getTableHeader().setBackground(azul);
+        tablaPropietarios.getTableHeader().setForeground(blanco);
+        tablaPropietarios.getTableHeader().setReorderingAllowed(false);
+
+        // Panel de desplazamiento
+        jScrollPane2.getViewport().setBackground(blanco);
+
+        jScrollPane2.setBorder(
+                javax.swing.BorderFactory.createLineBorder(
+                        new java.awt.Color(210, 230, 235)));
+
+    }
+
+    private void estilizarCampo(javax.swing.JTextField campo) {
+
+        campo.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.PLAIN, 14));
+
+        campo.setBackground(java.awt.Color.WHITE);
+
+        campo.setForeground(
+                new java.awt.Color(45, 65, 70));
+
+        campo.setPreferredSize(new java.awt.Dimension(315, 34));
+
+        campo.setBorder(
+                javax.swing.BorderFactory.createCompoundBorder(
+                        javax.swing.BorderFactory.createLineBorder(
+                                new java.awt.Color(190, 215, 220)),
+                        javax.swing.BorderFactory.createEmptyBorder(
+                                6, 9, 6, 9)
+                )
+        );
+    }
+
+    private void estilizarBoton(
+            javax.swing.JButton boton,
+            java.awt.Color color) {
+
+        boton.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.BOLD, 12));
+
+        boton.setBackground(color);
+        boton.setForeground(java.awt.Color.WHITE);
+
+        boton.setFocusPainted(false);
+        boton.setBorderPainted(false);
+        boton.setOpaque(true);
+
+        boton.setPreferredSize(new java.awt.Dimension(115, 38));
+
+        boton.setCursor(new java.awt.Cursor(
+                java.awt.Cursor.HAND_CURSOR));
+    }
+
+    private void cargarTablaPropietarios() {
+
+        javax.swing.table.DefaultTableModel modelo
+                = (javax.swing.table.DefaultTableModel) tablaPropietarios.getModel();
+
+        modelo.setRowCount(0);
+
+        java.util.List<ModeloPadre.Propietario> lista
+                = propietarioDAO.listar();
+
+        for (ModeloPadre.Propietario propietario : lista) {
+
+            modelo.addRow(new Object[]{
+                propietario.getIdPropietario(),
+                propietario.getNombre(),
+                propietario.getTelefono(),
+                propietario.getCorreo(),
+                propietario.getDireccion()
+            });
+        }
+    }
 
     private void agregarScroll() {
 
@@ -48,7 +203,7 @@ public class FrmPropietarios extends javax.swing.JFrame {
 
         setLocationRelativeTo(null);
     }
-    
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -78,10 +233,7 @@ public class FrmPropietarios extends javax.swing.JFrame {
         txtIdPropietario = new javax.swing.JTextField();
         jScrollPane2 = new javax.swing.JScrollPane();
         tablaPropietarios = new javax.swing.JTable();
-        jMenuBar1 = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
-        jMenu3 = new javax.swing.JMenu();
-        jMenu2 = new javax.swing.JMenu();
+        btnMenu = new javax.swing.JButton();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -96,7 +248,7 @@ public class FrmPropietarios extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         jLabel1.setText("PETCARE 360 - REGISTRO DE PROPIETARIOS");
@@ -144,58 +296,54 @@ public class FrmPropietarios extends javax.swing.JFrame {
         });
         jScrollPane2.setViewportView(tablaPropietarios);
 
-        jMenu1.setText("File");
-
-        jMenu3.setText("Formulario Mascotas");
-        jMenu1.add(jMenu3);
-
-        jMenuBar1.add(jMenu1);
-
-        jMenu2.setText("Edit");
-        jMenuBar1.add(jMenu2);
-
-        setJMenuBar(jMenuBar1);
+        btnMenu.setText("VOLVER AL MENÚ");
+        btnMenu.addActionListener(this::btnMenuActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(44, 44, 44)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel1)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(btnGuardar)
-                            .addGap(18, 18, 18)
-                            .addComponent(btnModificar)
-                            .addGap(18, 18, 18)
-                            .addComponent(btnEliminar)
-                            .addGap(18, 18, 18)
-                            .addComponent(btnBuscar)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(btnLimpiar))
-                        .addGroup(layout.createSequentialGroup()
-                            .addGap(1, 1, 1)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel2)
-                                .addComponent(jLabel3)
-                                .addComponent(jLabel4)
-                                .addComponent(jLabel5))
-                            .addGap(35, 35, 35)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(txtNombre)
-                                .addComponent(txtTelefono)
-                                .addComponent(txtCorreo)
-                                .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(jLabel6)
-                            .addGap(18, 18, 18)
-                            .addComponent(txtIdPropietario, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(118, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jScrollPane2))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(44, 44, 44)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnGuardar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnModificar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnEliminar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnBuscar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnLimpiar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnMenu))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(jLabel1)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGap(1, 1, 1)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jLabel2)
+                                        .addComponent(jLabel3)
+                                        .addComponent(jLabel4)
+                                        .addComponent(jLabel5))
+                                    .addGap(35, 35, 35)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(txtNombre)
+                                        .addComponent(txtTelefono)
+                                        .addComponent(txtCorreo)
+                                        .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabel6)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(txtIdPropietario, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGap(23, 23, 23))))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -219,20 +367,21 @@ public class FrmPropietarios extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel5))))
-                .addGap(37, 37, 37)
+                .addGap(36, 36, 36)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnGuardar)
                     .addComponent(btnModificar)
                     .addComponent(btnEliminar)
                     .addComponent(btnBuscar)
-                    .addComponent(btnLimpiar))
-                .addGap(32, 32, 32)
+                    .addComponent(btnLimpiar)
+                    .addComponent(btnMenu))
+                .addGap(33, 33, 33)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
                     .addComponent(txtIdPropietario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(34, 34, 34)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(19, Short.MAX_VALUE))
+                .addContainerGap(42, Short.MAX_VALUE))
         );
 
         pack();
@@ -456,6 +605,15 @@ public class FrmPropietarios extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_tablaPropietariosMouseClicked
 
+    private void btnMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMenuActionPerformed
+        // TODO add your handling code here:
+        MenuPrincipal menu = new MenuPrincipal();
+        menu.setLocationRelativeTo(null);
+        menu.setVisible(true);
+        this.dispose();
+        
+    }//GEN-LAST:event_btnMenuActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -486,6 +644,7 @@ public class FrmPropietarios extends javax.swing.JFrame {
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnMenu;
     private javax.swing.JButton btnModificar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -493,10 +652,6 @@ public class FrmPropietarios extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenu jMenu3;
-    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
@@ -507,166 +662,5 @@ public class FrmPropietarios extends javax.swing.JFrame {
     private javax.swing.JTextField txtNombre;
     private javax.swing.JTextField txtTelefono;
     // End of variables declaration//GEN-END:variables
-    private void aplicarEstilo() {
 
-    java.awt.Color fondo = new java.awt.Color(239, 248, 250);
-    java.awt.Color azul = new java.awt.Color(35, 116, 135);
-    java.awt.Color verde = new java.awt.Color(73, 165, 145);
-    java.awt.Color blanco = java.awt.Color.WHITE;
-
-    // Ventana principal
-    setTitle("PETCARE 360 - Gestión de propietarios");
-    getContentPane().setBackground(fondo);
-
-    // Título principal
-    jLabel1.setText("PETCARE 360 - REGISTRO DE PROPIETARIOS");
-    jLabel1.setFont(new java.awt.Font(
-            "Segoe UI", java.awt.Font.BOLD, 25));
-    jLabel1.setForeground(azul);
-
-    // Etiquetas
-    java.awt.Font fuenteEtiquetas =
-            new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14);
-
-    jLabel2.setFont(fuenteEtiquetas);
-    jLabel3.setFont(fuenteEtiquetas);
-    jLabel4.setFont(fuenteEtiquetas);
-    jLabel5.setFont(fuenteEtiquetas);
-    jLabel6.setFont(fuenteEtiquetas);
-
-    jLabel2.setForeground(azul);
-    jLabel3.setForeground(azul);
-    jLabel4.setForeground(azul);
-    jLabel5.setForeground(azul);
-    jLabel6.setForeground(azul);
-
-    jLabel4.setText("Correo electrónico:");
-
-    // Campos de texto
-    estilizarCampo(txtNombre);
-    estilizarCampo(txtTelefono);
-    estilizarCampo(txtCorreo);
-    estilizarCampo(txtDireccion);
-    estilizarCampo(txtIdPropietario);
-
-    // Botones
-    estilizarBoton(btnGuardar, verde);
-    estilizarBoton(btnModificar, azul);
-    estilizarBoton(btnEliminar,
-            new java.awt.Color(190, 75, 75));
-    estilizarBoton(btnBuscar,
-            new java.awt.Color(45, 145, 160));
-    estilizarBoton(btnLimpiar,
-            new java.awt.Color(110, 125, 135));
-
-    // Tabla de propietarios
-    tablaPropietarios.setRowHeight(32);
-    tablaPropietarios.setFont(new java.awt.Font(
-            "Segoe UI", java.awt.Font.PLAIN, 13));
-
-    tablaPropietarios.setForeground(
-            new java.awt.Color(55, 70, 75));
-
-    tablaPropietarios.setBackground(blanco);
-
-    tablaPropietarios.setSelectionBackground(
-            new java.awt.Color(190, 230, 225));
-
-    tablaPropietarios.setSelectionForeground(azul);
-
-    tablaPropietarios.setGridColor(
-            new java.awt.Color(220, 235, 238));
-
-    tablaPropietarios.setShowGrid(true);
-    tablaPropietarios.setFillsViewportHeight(true);
-
-    // Encabezado de la tabla
-    tablaPropietarios.getTableHeader().setFont(
-            new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
-
-    tablaPropietarios.getTableHeader().setBackground(azul);
-    tablaPropietarios.getTableHeader().setForeground(blanco);
-    tablaPropietarios.getTableHeader().setReorderingAllowed(false);
-
-    // Panel de desplazamiento
-    jScrollPane2.getViewport().setBackground(blanco);
-
-    jScrollPane2.setBorder(
-            javax.swing.BorderFactory.createLineBorder(
-                    new java.awt.Color(210, 230, 235)));
-
-    // Menú superior
-    jMenuBar1.setBackground(blanco);
-    jMenu1.setForeground(azul);
-    jMenu2.setForeground(azul);
-    jMenu3.setForeground(azul);
-
-    jMenu1.setFont(fuenteEtiquetas);
-    jMenu2.setFont(fuenteEtiquetas);
-    jMenu3.setFont(fuenteEtiquetas);
-}
-
-private void estilizarCampo(javax.swing.JTextField campo) {
-
-    campo.setFont(new java.awt.Font(
-            "Segoe UI", java.awt.Font.PLAIN, 14));
-
-    campo.setBackground(java.awt.Color.WHITE);
-
-    campo.setForeground(
-            new java.awt.Color(45, 65, 70));
-
-    campo.setPreferredSize(new java.awt.Dimension(315, 34));
-
-    campo.setBorder(
-            javax.swing.BorderFactory.createCompoundBorder(
-                    javax.swing.BorderFactory.createLineBorder(
-                            new java.awt.Color(190, 215, 220)),
-                    javax.swing.BorderFactory.createEmptyBorder(
-                            6, 9, 6, 9)
-            )
-    );
-}
-
-private void estilizarBoton(
-        javax.swing.JButton boton,
-        java.awt.Color color) {
-
-    boton.setFont(new java.awt.Font(
-            "Segoe UI", java.awt.Font.BOLD, 12));
-
-    boton.setBackground(color);
-    boton.setForeground(java.awt.Color.WHITE);
-
-    boton.setFocusPainted(false);
-    boton.setBorderPainted(false);
-    boton.setOpaque(true);
-
-    boton.setPreferredSize(new java.awt.Dimension(115, 38));
-
-    boton.setCursor(new java.awt.Cursor(
-            java.awt.Cursor.HAND_CURSOR));
-}
-
-    private void cargarTablaPropietarios() {
-
-        javax.swing.table.DefaultTableModel modelo
-                = (javax.swing.table.DefaultTableModel) tablaPropietarios.getModel();
-
-        modelo.setRowCount(0);
-
-        java.util.List<ModeloPadre.Propietario> lista
-                = propietarioDAO.listar();
-
-        for (ModeloPadre.Propietario propietario : lista) {
-
-            modelo.addRow(new Object[]{
-                propietario.getIdPropietario(),
-                propietario.getNombre(),
-                propietario.getTelefono(),
-                propietario.getCorreo(),
-                propietario.getDireccion()
-            });
-        }
-    }
 }

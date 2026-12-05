@@ -28,9 +28,29 @@ public class FrmMascotas extends javax.swing.JFrame {
     configurarTabla();
     cargarPropietarios();
     cargarTablaMascotas();
+    agregarBotonMenu();
     this.setExtendedState(JFrame.MAXIMIZED_BOTH);
 }
+private void agregarBotonMenu() {
 
+    
+
+    estilizarBoton(btnMenu, new java.awt.Color(27, 94, 59));
+
+    btnMenu.addActionListener(e -> {
+        MenuPrincipal menu = new MenuPrincipal();
+        menu.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        menu.setLocationRelativeTo(null);
+        menu.setVisible(true);
+        dispose();
+    });
+
+    pnlDatosMascota.add(btnMenu);
+
+    pnlDatosMascota.revalidate();
+    pnlDatosMascota.repaint();
+}
+    
     private void agregarScroll() {
 
         // Envolver todo el contenido de la ventana en un scroll
@@ -310,6 +330,7 @@ private void estilizarBoton(
         btnEliminar = new javax.swing.JButton();
         btnBuscar = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
+        btnMenu = new javax.swing.JButton();
         pnlMascotasRegistradas = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -371,6 +392,9 @@ private void estilizarBoton(
         btnLimpiar.setText("LIMPIAR");
         btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
 
+        btnMenu.setText("VOLVER AL MENÚ");
+        btnMenu.addActionListener(this::btnMenuActionPerformed);
+
         javax.swing.GroupLayout pnlDatosMascotaLayout = new javax.swing.GroupLayout(pnlDatosMascota);
         pnlDatosMascota.setLayout(pnlDatosMascotaLayout);
         pnlDatosMascotaLayout.setHorizontalGroup(
@@ -403,23 +427,22 @@ private void estilizarBoton(
                             .addGroup(pnlDatosMascotaLayout.createSequentialGroup()
                                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(0, 0, Short.MAX_VALUE))))
+                    .addComponent(jLabel1)
                     .addGroup(pnlDatosMascotaLayout.createSequentialGroup()
-                        .addGroup(pnlDatosMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addGroup(pnlDatosMascotaLayout.createSequentialGroup()
-                                .addGroup(pnlDatosMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(btnGuardar)
-                                    .addComponent(jLabel12))
-                                .addGap(19, 19, 19)
-                                .addComponent(btnModificar)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnEliminar)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnBuscar)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnLimpiar)))
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addGap(186, 186, 186))
+                        .addGroup(pnlDatosMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(btnGuardar)
+                            .addComponent(jLabel12))
+                        .addGap(19, 19, 19)
+                        .addComponent(btnModificar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnEliminar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnBuscar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnLimpiar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnMenu)))
+                .addGap(130, 130, 130))
         );
         pnlDatosMascotaLayout.setVerticalGroup(
             pnlDatosMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -472,7 +495,8 @@ private void estilizarBoton(
                     .addComponent(btnModificar)
                     .addComponent(btnEliminar)
                     .addComponent(btnBuscar)
-                    .addComponent(btnLimpiar))
+                    .addComponent(btnLimpiar)
+                    .addComponent(btnMenu))
                 .addContainerGap(169, Short.MAX_VALUE))
         );
 
@@ -888,6 +912,14 @@ private void estilizarBoton(
         }  // TODO add your handling code here:
     }//GEN-LAST:event_btnBuscarActionPerformed
 
+    private void btnMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMenuActionPerformed
+        // TODO add your handling code here:
+        MenuPrincipal menu = new MenuPrincipal();
+        menu.setLocationRelativeTo(null);
+        menu.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnMenuActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -918,6 +950,7 @@ private void estilizarBoton(
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnMenu;
     private javax.swing.JButton btnModificar;
     private javax.swing.JComboBox<String> cmbEspecie;
     private javax.swing.JComboBox<String> cmbPropietario;

@@ -25,7 +25,7 @@ public class FrmConsultas extends JFrame {
 
     private JButton btnGuardar;
     private JButton btnLimpiar;
-    private JButton btnCerrar;
+    private JButton btnMenu;
 
     private final Color FONDO = new Color(239, 248, 250);
     private final Color AZUL = new Color(35, 116, 135);
@@ -35,8 +35,9 @@ public class FrmConsultas extends JFrame {
     public FrmConsultas() {
 
         setTitle("PETCARE 360 - Atención Veterinaria");
-        setSize(850, 760);
+        setSize(1378, 772);
         setLocationRelativeTo(null);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         JPanel principal = new JPanel(new BorderLayout(15, 15));
@@ -124,17 +125,23 @@ public class FrmConsultas extends JFrame {
 
         btnGuardar = crearBoton("GUARDAR", AZUL);
         btnLimpiar = crearBoton("LIMPIAR", VERDE);
-        btnCerrar = crearBoton("CERRAR", new Color(100, 120, 125));
+        btnMenu = crearBoton("VOLVER AL MENÚ", new Color(27, 94, 59));
 
         panelBotones.add(btnGuardar);
         panelBotones.add(btnLimpiar);
-        panelBotones.add(btnCerrar);
+        panelBotones.add(btnMenu);
 
         principal.add(panelBotones, BorderLayout.SOUTH);
 
         btnGuardar.addActionListener(e -> guardarConsulta());
         btnLimpiar.addActionListener(e -> limpiarCampos());
-        btnCerrar.addActionListener(e -> dispose());
+        btnMenu.addActionListener(e -> {
+            MenuPrincipal menu = new MenuPrincipal();
+            menu.setExtendedState(JFrame.MAXIMIZED_BOTH);
+            menu.setLocationRelativeTo(null);
+            menu.setVisible(true);
+            dispose();
+        });
 
         add(principal);
     }
