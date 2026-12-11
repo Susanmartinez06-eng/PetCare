@@ -3,6 +3,7 @@ package Formularios;
 
 import javax.swing.*;
 import javax.swing.border.*;
+import com.toedter.calendar.JDateChooser;
 import java.awt.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -13,7 +14,8 @@ public class FrmExpedientes extends JFrame {
 
     private JTextField txtIdExpediente;
     private JTextField txtIdMascota;
-    private JTextField txtFecha;
+
+    private JDateChooser calendarioFecha;
 
     private JTextArea txtAntecedentes;
     private JTextArea txtAlergias;
@@ -39,22 +41,25 @@ public class FrmExpedientes extends JFrame {
         JPanel principal = new JPanel(new BorderLayout(20, 20));
         principal.setBackground(FONDO);
         principal.setBorder(
-                BorderFactory.createEmptyBorder(25, 35, 25, 35));
+            BorderFactory.createEmptyBorder(25, 35, 25, 35)
+        );
 
         // ENCABEZADO
         JPanel encabezado = new JPanel(new BorderLayout());
         encabezado.setBackground(FONDO);
 
         JLabel titulo = new JLabel(
-                "HISTORIAL MÉDICO",
-                SwingConstants.CENTER);
+            "HISTORIAL MÉDICO",
+            SwingConstants.CENTER
+        );
 
         titulo.setFont(new Font("Segoe UI", Font.BOLD, 27));
         titulo.setForeground(AZUL);
 
         JLabel subtitulo = new JLabel(
-                "Registro y seguimiento clínico de mascotas",
-                SwingConstants.CENTER);
+            "Registro y seguimiento clínico de mascotas",
+            SwingConstants.CENTER
+        );
 
         subtitulo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         subtitulo.setForeground(new Color(100, 120, 125));
@@ -68,14 +73,21 @@ public class FrmExpedientes extends JFrame {
         JPanel contenido = new JPanel(new GridBagLayout());
         contenido.setBackground(BLANCO);
         contenido.setBorder(BorderFactory.createCompoundBorder(
-                new LineBorder(new Color(210, 230, 233), 1, true),
-                BorderFactory.createEmptyBorder(25, 30, 25, 30)));
+            new LineBorder(new Color(210, 230, 233), 1, true),
+            BorderFactory.createEmptyBorder(25, 30, 25, 30)
+        ));
 
         txtIdExpediente = crearTexto();
         txtIdMascota = crearTexto();
-        txtFecha = crearTexto();
 
         txtIdExpediente.setEditable(false);
+        txtIdExpediente.setBackground(new Color(240, 245, 246));
+
+        // CALENDARIO
+        calendarioFecha = new JDateChooser();
+        calendarioFecha.setDateFormatString("yyyy-MM-dd");
+        calendarioFecha.setPreferredSize(new Dimension(300, 38));
+        calendarioFecha.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 
         txtAntecedentes = crearArea();
         txtAlergias = crearArea();
@@ -86,39 +98,58 @@ public class FrmExpedientes extends JFrame {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.weightx = 1;
 
-        agregarTituloSeccion(contenido, gbc, 0, "DATOS DEL EXPEDIENTE");
+        agregarTituloSeccion(
+            contenido, gbc, 0, "DATOS DEL EXPEDIENTE"
+        );
 
-        agregarCampo(contenido, gbc, 1,
-                "ID del expediente", txtIdExpediente);
+        agregarCampo(
+            contenido, gbc, 1,
+            "ID del expediente", txtIdExpediente
+        );
 
-        agregarCampo(contenido, gbc, 2,
-                "ID de mascota", txtIdMascota);
+        agregarCampo(
+            contenido, gbc, 2,
+            "ID de mascota", txtIdMascota
+        );
 
-        agregarCampo(contenido, gbc, 3,
-                "Fecha de apertura (AAAA-MM-DD)", txtFecha);
+        agregarCampo(
+            contenido, gbc, 3,
+            "Fecha de apertura", calendarioFecha
+        );
 
-        agregarTituloSeccion(contenido, gbc, 4, "INFORMACIÓN MÉDICA");
+        agregarTituloSeccion(
+            contenido, gbc, 4, "INFORMACIÓN MÉDICA"
+        );
 
-        agregarCampo(contenido, gbc, 5,
-                "Antecedentes", new JScrollPane(txtAntecedentes));
+        agregarCampo(
+            contenido, gbc, 5,
+            "Antecedentes", new JScrollPane(txtAntecedentes)
+        );
 
-        agregarCampo(contenido, gbc, 6,
-                "Alergias", new JScrollPane(txtAlergias));
+        agregarCampo(
+            contenido, gbc, 6,
+            "Alergias", new JScrollPane(txtAlergias)
+        );
 
-        agregarCampo(contenido, gbc, 7,
-                "Observaciones", new JScrollPane(txtObservaciones));
+        agregarCampo(
+            contenido, gbc, 7,
+            "Observaciones", new JScrollPane(txtObservaciones)
+        );
 
         principal.add(contenido, BorderLayout.CENTER);
 
         // BOTONES
         JPanel panelBotones = new JPanel(
-                new FlowLayout(FlowLayout.CENTER, 20, 10));
+            new FlowLayout(FlowLayout.CENTER, 20, 10)
+        );
 
         panelBotones.setBackground(FONDO);
 
         btnGuardar = crearBoton("GUARDAR", AZUL);
         btnLimpiar = crearBoton("LIMPIAR", VERDE);
-        btnCerrar = crearBoton("CERRAR", new Color(110, 125, 130));
+        btnCerrar = crearBoton(
+            "CERRAR", new Color(110, 125, 130)
+        );
 
         panelBotones.add(btnGuardar);
         panelBotones.add(btnLimpiar);
@@ -138,8 +169,9 @@ public class FrmExpedientes extends JFrame {
         campo.setPreferredSize(new Dimension(300, 38));
         campo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         campo.setBorder(BorderFactory.createCompoundBorder(
-                new LineBorder(new Color(190, 215, 220), 1, true),
-                BorderFactory.createEmptyBorder(5, 10, 5, 10)));
+            new LineBorder(new Color(190, 215, 220), 1, true),
+            BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
         return campo;
     }
 
@@ -164,8 +196,12 @@ public class FrmExpedientes extends JFrame {
         return boton;
     }
 
-    private void agregarTituloSeccion(JPanel panel,
-            GridBagConstraints gbc, int fila, String texto) {
+    private void agregarTituloSeccion(
+        JPanel panel,
+        GridBagConstraints gbc,
+        int fila,
+        String texto
+    ) {
 
         JLabel titulo = new JLabel(texto);
         titulo.setFont(new Font("Segoe UI", Font.BOLD, 14));
@@ -183,9 +219,13 @@ public class FrmExpedientes extends JFrame {
         gbc.insets = new Insets(9, 8, 9, 8);
     }
 
-    private void agregarCampo(JPanel panel,
-            GridBagConstraints gbc, int fila,
-            String texto, JComponent componente) {
+    private void agregarCampo(
+        JPanel panel,
+        GridBagConstraints gbc,
+        int fila,
+        String texto,
+        JComponent componente
+    ) {
 
         JLabel etiqueta = new JLabel(texto);
         etiqueta.setFont(new Font("Segoe UI", Font.BOLD, 13));
@@ -208,63 +248,93 @@ public class FrmExpedientes extends JFrame {
     private void guardarExpediente() {
 
         if (txtIdMascota.getText().trim().isEmpty()
-                || txtFecha.getText().trim().isEmpty()) {
+                || calendarioFecha.getDate() == null) {
 
-            JOptionPane.showMessageDialog(this,
-                    "Ingresa el ID de mascota y la fecha.");
+            JOptionPane.showMessageDialog(
+                this,
+                "Ingresa el ID de mascota y selecciona la fecha."
+            );
 
             return;
         }
 
         try {
-            int idMascota = Integer.parseInt(
-                    txtIdMascota.getText().trim());
 
-            Date fecha = Date.valueOf(
-                    txtFecha.getText().trim());
+            int idMascota = Integer.parseInt(
+                txtIdMascota.getText().trim()
+            );
+
+            java.util.Date fechaSeleccionada =
+                calendarioFecha.getDate();
+
+            Date fecha = new Date(
+                fechaSeleccionada.getTime()
+            );
 
             String sql = "INSERT INTO expedientes "
-                    + "(id_mascota, fecha_apertura, antecedentes, alergias, observaciones) "
-                    + "VALUES (?, ?, ?, ?, ?)";
+                + "(id_mascota, fecha_apertura, antecedentes, alergias, observaciones) "
+                + "VALUES (?, ?, ?, ?, ?)";
 
-            try (Connection conexion = BdConexion.Conexion.conectar();
-                 PreparedStatement ps = conexion.prepareStatement(sql)) {
+            try (
+                Connection conexion = BdConexion.Conexion.conectar();
+                PreparedStatement ps = conexion.prepareStatement(sql)
+            ) {
 
                 ps.setInt(1, idMascota);
                 ps.setDate(2, fecha);
-                ps.setString(3, txtAntecedentes.getText().trim());
-                ps.setString(4, txtAlergias.getText().trim());
-                ps.setString(5, txtObservaciones.getText().trim());
+
+                ps.setString(
+                    3,
+                    txtAntecedentes.getText().trim().isEmpty()
+                        ? null : txtAntecedentes.getText().trim()
+                );
+
+                ps.setString(
+                    4,
+                    txtAlergias.getText().trim().isEmpty()
+                        ? null : txtAlergias.getText().trim()
+                );
+
+                ps.setString(
+                    5,
+                    txtObservaciones.getText().trim().isEmpty()
+                        ? null : txtObservaciones.getText().trim()
+                );
 
                 ps.executeUpdate();
 
-                JOptionPane.showMessageDialog(this,
-                        "¡Expediente guardado correctamente!");
+                JOptionPane.showMessageDialog(
+                    this,
+                    "¡Expediente guardado correctamente!",
+                    "PETCARE 360",
+                    JOptionPane.INFORMATION_MESSAGE
+                );
 
                 limpiarCampos();
             }
 
         } catch (NumberFormatException ex) {
 
-            JOptionPane.showMessageDialog(this,
-                    "El ID de mascota debe ser numérico.");
-
-        } catch (IllegalArgumentException ex) {
-
-            JOptionPane.showMessageDialog(this,
-                    "La fecha debe tener el formato AAAA-MM-DD.");
+            JOptionPane.showMessageDialog(
+                this,
+                "El ID de mascota debe ser numérico."
+            );
 
         } catch (SQLException ex) {
 
-            JOptionPane.showMessageDialog(this,
-                    "Error al guardar: " + ex.getMessage());
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al guardar: " + ex.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 
     private void limpiarCampos() {
         txtIdExpediente.setText("");
         txtIdMascota.setText("");
-        txtFecha.setText("");
+        calendarioFecha.setDate(null);
         txtAntecedentes.setText("");
         txtAlergias.setText("");
         txtObservaciones.setText("");
@@ -272,8 +342,7 @@ public class FrmExpedientes extends JFrame {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() ->
-                new FrmExpedientes().setVisible(true));
+            new FrmExpedientes().setVisible(true)
+        );
     }
-    
 }
-//pps

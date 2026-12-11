@@ -3,12 +3,16 @@ package Formularios;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import com.toedter.calendar.JDateChooser;
 import java.awt.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.Date;
 
 public class FrmConsultas extends JFrame {
 
@@ -16,9 +20,12 @@ public class FrmConsultas extends JFrame {
     private JTextField txtIdCita;
     private JTextField txtIdMascota;
     private JTextField txtIdVeterinario;
-    private JTextField txtFecha;
-    private JTextField txtHora;
     private JTextField txtCosto;
+
+    private JDateChooser calendarioFecha;
+    private JComboBox<String> cmbHora;
+    private JComboBox<String> cmbMinutos;
+    private JComboBox<String> cmbPeriodo;
 
     private JTextArea txtDiagnostico;
     private JTextArea txtObservaciones;
@@ -86,12 +93,44 @@ public class FrmConsultas extends JFrame {
         txtIdCita = crearTexto();
         txtIdMascota = crearTexto();
         txtIdVeterinario = crearTexto();
-        txtFecha = crearTexto();
-        txtHora = crearTexto();
         txtCosto = crearTexto();
 
         txtIdConsulta.setEditable(false);
         txtIdConsulta.setBackground(new Color(240, 245, 246));
+
+        // CALENDARIO
+        calendarioFecha = new JDateChooser();
+        calendarioFecha.setDateFormatString("yyyy-MM-dd");
+        calendarioFecha.setPreferredSize(new Dimension(300, 38));
+        calendarioFecha.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+
+        // SELECTORES DE HORA
+        cmbHora = new JComboBox<>();
+        cmbMinutos = new JComboBox<>();
+        cmbPeriodo = new JComboBox<>(new String[]{"AM", "PM"});
+
+        cmbHora.addItem("Hora");
+        for (int i = 1; i <= 12; i++) {
+            cmbHora.addItem(String.format("%02d", i));
+        }
+
+        cmbMinutos.addItem("Min");
+        for (int i = 0; i < 60; i++) {
+            cmbMinutos.addItem(String.format("%02d", i));
+        }
+
+        cmbHora.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        cmbMinutos.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        cmbPeriodo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+
+        JPanel panelHora = new JPanel(
+            new FlowLayout(FlowLayout.LEFT, 8, 0)
+        );
+        panelHora.setBackground(BLANCO);
+        panelHora.add(cmbHora);
+        panelHora.add(new JLabel(":"));
+        panelHora.add(cmbMinutos);
+        panelHora.add(cmbPeriodo);
 
         txtDiagnostico = crearArea();
         txtObservaciones = crearArea();
@@ -104,8 +143,8 @@ public class FrmConsultas extends JFrame {
         agregarCampo(panelCampos, gbc, "ID de cita (opcional):", txtIdCita, 2);
         agregarCampo(panelCampos, gbc, "ID de mascota:", txtIdMascota, 3);
         agregarCampo(panelCampos, gbc, "ID de veterinario:", txtIdVeterinario, 4);
-        agregarCampo(panelCampos, gbc, "Fecha (AAAA-MM-DD):", txtFecha, 5);
-        agregarCampo(panelCampos, gbc, "Hora (HH:MM):", txtHora, 6);
+        agregarCampo(panelCampos, gbc, "Fecha de consulta:", calendarioFecha, 5);
+        agregarCampo(panelCampos, gbc, "Hora de consulta:", panelHora, 6);
         agregarCampo(panelCampos, gbc, "Costo de consulta:", txtCosto, 7);
         agregarCampo(panelCampos, gbc, "Diagnóstico:", new JScrollPane(txtDiagnostico), 8);
         agregarCampo(panelCampos, gbc, "Observaciones:", new JScrollPane(txtObservaciones), 9);
@@ -211,14 +250,15 @@ public class FrmConsultas extends JFrame {
         String idCita = txtIdCita.getText().trim();
         String idMascota = txtIdMascota.getText().trim();
         String idVeterinario = txtIdVeterinario.getText().trim();
-        String fecha = txtFecha.getText().trim();
-        String hora = txtHora.getText().trim();
         String diagnostico = txtDiagnostico.getText().trim();
         String observaciones = txtObservaciones.getText().trim();
         String costoTexto = txtCosto.getText().trim();
 
         if (idMascota.isEmpty() || idVeterinario.isEmpty()
-                || fecha.isEmpty() || hora.isEmpty()) {
+                || calendarioFecha.getDate() == null
+                || cmbHora.getSelectedIndex() == 0
+                || cmbMinutos.getSelectedIndex() == 0) {
+
             JOptionPane.showMessageDialog(
                 this,
                 "Completa el ID de mascota, veterinario, fecha y hora."
@@ -231,8 +271,29 @@ public class FrmConsultas extends JFrame {
             int mascota = Integer.parseInt(idMascota);
             int veterinario = Integer.parseInt(idVeterinario);
 
-            LocalDateTime fechaHora = LocalDateTime.parse(
-                fecha + "T" + hora
+            Date fechaSeleccionada = calendarioFecha.getDate();
+            LocalDate fecha = fechaSeleccionada.toInstant()
+                .atZone(java.time.ZoneId.systemDefault())
+                .toLocalDate();
+
+            int hora = Integer.parseInt(
+                cmbHora.getSelectedItem().toString()
+            );
+            int minutos = Integer.parseInt(
+                cmbMinutos.getSelectedItem().toString()
+            );
+
+            String periodo = cmbPeriodo.getSelectedItem().toString();
+
+            if (periodo.equals("PM") && hora != 12) {
+                hora += 12;
+            } else if (periodo.equals("AM") && hora == 12) {
+                hora = 0;
+            }
+
+            LocalDateTime fechaHora = LocalDateTime.of(
+                fecha,
+                LocalTime.of(hora, minutos)
             );
 
             Integer cita = null;
@@ -302,13 +363,6 @@ public class FrmConsultas extends JFrame {
                 "Los ID deben ser números enteros y el costo debe ser numérico."
             );
 
-        } catch (java.time.format.DateTimeParseException ex) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Verifica la fecha y la hora.\n"
-                + "Fecha: AAAA-MM-DD\nHora: HH:MM"
-            );
-
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(
                 this,
@@ -324,8 +378,10 @@ public class FrmConsultas extends JFrame {
         txtIdCita.setText("");
         txtIdMascota.setText("");
         txtIdVeterinario.setText("");
-        txtFecha.setText("");
-        txtHora.setText("");
+        calendarioFecha.setDate(null);
+        cmbHora.setSelectedIndex(0);
+        cmbMinutos.setSelectedIndex(0);
+        cmbPeriodo.setSelectedIndex(0);
         txtCosto.setText("");
         txtDiagnostico.setText("");
         txtObservaciones.setText("");
@@ -336,6 +392,4 @@ public class FrmConsultas extends JFrame {
             new FrmConsultas().setVisible(true);
         });
     }
-    
 }
-//ld

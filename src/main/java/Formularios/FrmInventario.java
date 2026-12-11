@@ -32,12 +32,17 @@ public class FrmInventario extends JFrame {
         principal.setBackground(FONDO);
         principal.setBorder(new EmptyBorder(20, 25, 20, 25));
 
-        JLabel titulo = new JLabel("GESTIÓN DE INVENTARIO");
+        // ENCABEZADO
+        JLabel titulo = new JLabel(
+            "GESTIÓN DE INVENTARIO",
+            SwingConstants.CENTER
+        );
         titulo.setFont(new Font("Segoe UI", Font.BOLD, 25));
         titulo.setForeground(AZUL);
 
         JLabel subtitulo = new JLabel(
-            "Registro y control de productos y existencias"
+            "Registro y control de productos y existencias",
+            SwingConstants.CENTER
         );
         subtitulo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         subtitulo.setForeground(Color.DARK_GRAY);
@@ -47,6 +52,7 @@ public class FrmInventario extends JFrame {
         encabezado.add(titulo);
         encabezado.add(subtitulo);
 
+        // CONTENIDO
         JPanel contenido = new JPanel(new GridBagLayout());
         contenido.setBackground(Color.WHITE);
         contenido.setBorder(BorderFactory.createCompoundBorder(
@@ -67,7 +73,6 @@ public class FrmInventario extends JFrame {
         gbc.gridy = 0;
         gbc.gridwidth = 2;
         contenido.add(seccion, gbc);
-
         gbc.gridwidth = 1;
 
         txtNombre = crearTexto();
@@ -106,12 +111,17 @@ public class FrmInventario extends JFrame {
         scroll.setPreferredSize(new Dimension(300, 90));
         contenido.add(scroll, gbc);
 
-        JPanel botones = new JPanel(new FlowLayout(FlowLayout.CENTER, 18, 10));
+        // BOTONES
+        JPanel botones = new JPanel(
+            new FlowLayout(FlowLayout.CENTER, 18, 10)
+        );
         botones.setOpaque(false);
 
         JButton btnGuardar = crearBoton("GUARDAR", AZUL);
         JButton btnLimpiar = crearBoton("LIMPIAR", VERDE);
-        JButton btnCerrar = crearBoton("CERRAR", new Color(100, 115, 120));
+        JButton btnCerrar = crearBoton(
+            "CERRAR", new Color(100, 115, 120)
+        );
 
         btnGuardar.addActionListener(e -> guardarProducto());
         btnLimpiar.addActionListener(e -> limpiarCampos());
@@ -179,7 +189,8 @@ public class FrmInventario extends JFrame {
 
         if (nombre.isEmpty()) {
             JOptionPane.showMessageDialog(
-                this, "Ingresa el nombre del producto."
+                this,
+                "Ingresa el nombre del producto."
             );
             txtNombre.requestFocus();
             return;
@@ -201,14 +212,16 @@ public class FrmInventario extends JFrame {
 
             if (precio < 0 || stock < 0 || stockMinimo < 0) {
                 JOptionPane.showMessageDialog(
-                    this, "Los valores no pueden ser negativos."
+                    this,
+                    "Los valores no pueden ser negativos."
                 );
                 return;
             }
 
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(
-                this, "Verifica que precio y existencias sean números válidos."
+                this,
+                "Verifica que precio y existencias sean números válidos."
             );
             return;
         }
@@ -269,4 +282,3 @@ public class FrmInventario extends JFrame {
         });
     }
 }
-//s
