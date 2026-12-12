@@ -282,4 +282,4 @@ public class FrmInventario extends JFrame {
         });
     }
 }
-//j
+//js

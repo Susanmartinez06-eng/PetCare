@@ -472,4 +472,4 @@ public class FrmVacunas extends JFrame {
         );
     }
 }
-//j
+//js
